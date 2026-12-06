@@ -1,0 +1,38 @@
+.login {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: clamp(var(--s-6), 6vw, var(--s-8));
+  align-items: center;
+}
+.login__cover { max-width: 470px; }
+
+.login__intro {
+  margin-bottom: var(--s-6);
+  font-size: 15px;
+  color: var(--c-text-soft);
+}
+.login__notice { margin-top: var(--s-5); }
+.login__attempts { color: var(--c-faint); margin-left: 4px; }
+.login__submit { margin-top: var(--s-6); }
+
+.login__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--c-line-neutral);
+}
+.login__session { font-size: 10px; color: var(--c-faint); }
+
+@media (max-width: 880px) {
+  .login {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  /* Auf Mobilgeräten kommt zuerst das Login, die Akte darunter */
+  .login__panel { order: 1; }
+  .login__cover { order: 2; max-width: none; }
+}

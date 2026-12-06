@@ -1,0 +1,91 @@
+.cover {
+  position: relative;
+  padding-top: 26px;
+  transform: rotate(-1.2deg);
+  filter: drop-shadow(0 24px 30px rgba(0,0,0,0.55));
+}
+.cover__tab {
+  position: absolute;
+  top: 0; left: 28px;
+  padding: 6px 18px 8px;
+  background: var(--c-paper-dark);
+  color: var(--c-ink-soft);
+  font-size: 10.5px;
+  border-radius: 3px 3px 0 0;
+}
+.cover__sheet {
+  position: relative;
+  overflow: hidden;
+  padding: var(--s-6) var(--s-6) 92px;
+  color: var(--c-ink);
+  background:
+    var(--noise-paper),
+    radial-gradient(ellipse at 20% 0%, rgba(255,250,235,0.5), transparent 55%),
+    radial-gradient(ellipse at 90% 100%, rgba(140,110,60,0.28), transparent 60%),
+    var(--c-paper);
+  background-blend-mode: multiply, normal, normal, normal;
+  border-radius: 2px;
+}
+.cover__top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--c-ink-soft);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid rgba(42,35,24,0.35);
+}
+.cover__title {
+  display: flex;
+  flex-direction: column;
+  margin: var(--s-6) 0 var(--s-5);
+}
+.cover__kicker { font-size: 11px; color: var(--c-ink-soft); }
+.cover__name {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+}
+.cover__rows { margin: 0 0 var(--s-5); }
+.cover__rows > div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: var(--s-3);
+  padding: 7px 0;
+  border-bottom: 1px dotted rgba(42,35,24,0.35);
+}
+.cover__rows dt { font-size: 10px; color: var(--c-ink-soft); padding-top: 3px; }
+.cover__rows dd { margin: 0; font-size: 15px; }
+.cover__redacted { letter-spacing: -1px; color: #1d1810; }
+
+.cover__chapters {
+  list-style: none;
+  margin: 0; padding: 0;
+  font-size: 14px;
+}
+.cover__chapters li { display: flex; gap: var(--s-4); padding: 3px 0; }
+.cover__chapters .mono { font-size: 11px; color: var(--c-ink-soft); padding-top: 2px; min-width: 82px; }
+
+.cover__stamp {
+  position: absolute;
+  right: 28px; bottom: 26px;
+  padding: 6px 14px;
+  border: 2px solid var(--c-stamp);
+  border-radius: 3px;
+  color: var(--c-stamp);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  transform: rotate(-9deg);
+  opacity: 0.72;
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 560px) {
+  .cover { transform: rotate(-0.6deg); }
+  .cover__sheet { padding: var(--s-5) var(--s-4) 76px; }
+  .cover__name { font-size: 32px; }
+  .cover__rows > div { grid-template-columns: 92px 1fr; }
+  .cover__stamp { font-size: 12px; right: 16px; bottom: 20px; }
+}
