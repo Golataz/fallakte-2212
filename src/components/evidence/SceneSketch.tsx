@@ -21,7 +21,7 @@ export function SceneSketch({ photo, series }: Props) {
   const spilled = Object.values(photo.placements).some((p) => p.note);
 
   return (
-    <svg viewBox="0 0 400 300" className="sketch" role="img"
+    <svg viewBox="0 0 400 300" preserveAspectRatio="none" className="sketch" role="img"
       aria-label={`Schematische Rekonstruktion der Aufnahme ${photo.id}`}>
       <rect width="400" height="300" fill="#0f141b" />
       <rect width="400" height="168" fill="#131a24" />

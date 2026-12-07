@@ -11,7 +11,7 @@
 }
 .lightbox__frame {
   margin: 0;
-  width: min(100%, 1080px, calc((100dvh - 150px) * 4 / 3));
+  width: min(100%, 1080px, calc((100dvh - 150px) * 16 / 9));
   border: 1px solid var(--c-line-strong);
   background: var(--c-panel);
   box-shadow: 0 30px 80px rgba(0,0,0,0.7);

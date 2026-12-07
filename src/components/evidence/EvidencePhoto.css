@@ -1,6 +1,6 @@
 .ephoto {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #0b0e13;
 }
@@ -44,3 +44,11 @@
   color: var(--c-text-soft);
 }
 .ephoto--thumb .ephoto__id { display: none; }
+
+@media (max-width: 720px) {
+  .ephoto--thumb .ephoto__marker {
+    width: 11px; height: 11px;
+    font-size: 7px;
+    background: rgba(14,18,24,0.7);
+  }
+}

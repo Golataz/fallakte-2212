@@ -129,7 +129,7 @@ export function PhotoSequencer({
           return (
             <li key={id} className={`seqcard${dragId === id ? ' seqcard--drag' : ''}`} data-slot={i}>
               <div className="seqcard__head mono">
-                <span>{completed ? `Aufnahme ${nr(i)}` : `Pos. ${nr(i)}`}</span>
+                <span>{completed ? `Nr. ${nr(i)}` : `Pos. ${nr(i)}`}</span>
                 <span className="seqcard__id">{id}</span>
               </div>
               <button type="button" className="seqcard__photo" onClick={() => setLightbox(i)}

@@ -67,14 +67,14 @@ export interface PhotoSeriesContent {
 }
 
 const zones: SceneZone[] = [
-  { id: 'fensterbank', letter: 'O', label: 'Fensterbank', x: 9, y: 40 },
-  { id: 'sessel', letter: 'R', label: 'Sessel', x: 28, y: 56 },
-  { id: 'regal-oben', letter: 'K', label: 'Regal, oberes Brett', x: 52, y: 24 },
-  { id: 'regal-unten', letter: 'A', label: 'Regal, unteres Brett', x: 52, y: 47 },
-  { id: 'schreibtisch', letter: 'I', label: 'Schreibtisch', x: 78, y: 45 },
-  { id: 'unter-schreibtisch', letter: 'S', label: 'Boden unter dem Schreibtisch', x: 80, y: 76 },
-  { id: 'teppich', letter: 'E', label: 'Teppich', x: 50, y: 77 },
-  { id: 'boden-links', letter: 'N', label: 'Boden vorne links', x: 14, y: 88 },
+  { id: 'fensterbank', letter: 'O', label: 'Fensterbank', x: 19, y: 42 },
+  { id: 'sessel', letter: 'R', label: 'Sessel', x: 47, y: 50 },
+  { id: 'regal-oben', letter: 'K', label: 'Regal, oberes Brett', x: 62, y: 30 },
+  { id: 'regal-unten', letter: 'A', label: 'Regal, unteres Brett', x: 58.5, y: 48 },
+  { id: 'schreibtisch', letter: 'I', label: 'Schreibtisch', x: 88, y: 46 },
+  { id: 'unter-schreibtisch', letter: 'S', label: 'Boden unter dem Schreibtisch', x: 85, y: 66 },
+  { id: 'teppich', letter: 'E', label: 'Teppich', x: 81, y: 91 },
+  { id: 'boden-links', letter: 'N', label: 'Boden vorne links', x: 27, y: 77 },
 ];
 
 const objects: SceneObject[] = [
@@ -135,7 +135,7 @@ export const HNW02_SERIES: PhotoSeriesContent = {
   photos,
   initialOrder: ['BLD-31', 'BLD-58', 'BLD-74', 'BLD-13', 'BLD-27', 'BLD-86'],
   assetBase: `${import.meta.env.BASE_URL}evidence/hnw-02/`,
-  imageExtension: 'jpg',
+  imageExtension: 'webp',
   stage: {
     label: 'Stufe 1 · Chronologische Rekonstruktion',
     instruction:

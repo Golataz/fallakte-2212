@@ -1,11 +1,11 @@
-Bilddateien fuer HNW-02 (Querformat 4:3, z. B. 1600 x 1200):
+Bilddateien fuer HNW-02 (Querformat 16:9, z. B. 1672 x 941, WebP):
 
-  bld-13.jpg
-  bld-27.jpg
-  bld-31.jpg
-  bld-58.jpg
-  bld-74.jpg
-  bld-86.jpg
+  bld-13.webp
+  bld-27.webp
+  bld-31.webp
+  bld-58.webp
+  bld-74.webp
+  bld-86.webp
 
 Fehlt eine Datei, zeigt die Website eine schematische Skizze.
-Anderes Format (png/webp): imageExtension in src/puzzles/hnw02.ts anpassen.
+Anderes Format (jpg/png): imageExtension in src/puzzles/hnw02.ts anpassen.
