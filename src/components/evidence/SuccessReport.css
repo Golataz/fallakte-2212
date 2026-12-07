@@ -1,0 +1,68 @@
+.success {
+  display: flex;
+  gap: var(--s-5);
+  padding: var(--s-5);
+  border: 1px solid rgba(138,167,123,0.4);
+  border-left: 3px solid var(--c-ok);
+  background: rgba(138,167,123,0.06);
+}
+.success__seal { flex-shrink: 0; color: var(--c-ok); }
+.success__ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-dasharray: 151;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+.success__check {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 30;
+}
+
+.success__title {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--c-ok);
+}
+.success__subtitle {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--c-text-soft);
+}
+.success__body {
+  margin-top: var(--s-4);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.success__body p + p { margin-top: var(--s-2); }
+.success__ref {
+  margin-top: var(--s-4);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--c-line-neutral);
+  font-size: 11px;
+  color: var(--c-brass-bright);
+}
+
+/* Animation nur direkt nach dem Lösen */
+.success--new { animation: viewIn 500ms var(--ease) both; }
+.success--new .success__ring  { animation: ringDraw 900ms var(--ease) 150ms both; }
+.success--new .success__check { animation: checkDraw 450ms var(--ease) 850ms both; }
+.success--new .success__text > * { animation: viewIn 500ms var(--ease) both; }
+.success--new .success__title    { animation-delay: 300ms; }
+.success--new .success__subtitle { animation-delay: 420ms; }
+.success--new .success__body     { animation-delay: 560ms; }
+.success--new .success__ref      { animation-delay: 900ms; }
+@keyframes ringDraw  { from { stroke-dashoffset: 151; } to { stroke-dashoffset: 0; } }
+@keyframes checkDraw { from { stroke-dashoffset: 30; }  to { stroke-dashoffset: 0; } }
+
+@media (max-width: 560px) {
+  .success { flex-direction: column; gap: var(--s-3); padding: var(--s-4); }
+  .success__seal { width: 42px; height: 42px; }
+  .success__body { font-size: 15px; }
+}

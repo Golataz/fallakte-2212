@@ -1,6 +1,6 @@
 import { Panel } from '../components/Panel';
-import { PuzzlePlaceholder } from '../components/PuzzlePlaceholder';
-import { CASE, RECOVERY_HINTS } from '../data/case';
+import { EvidenceBoard } from '../components/EvidenceBoard';
+import { CASE, RECOVERY_EVIDENCE } from '../data/case';
 import '../components/Form.css';
 import './RecoveryView.css';
 
@@ -60,7 +60,7 @@ export function RecoveryView({ onBack }: Props) {
           </div>
         </section>
 
-        <PuzzlePlaceholder hints={RECOVERY_HINTS} />
+        <EvidenceBoard slots={RECOVERY_EVIDENCE} />
       </Panel>
     </div>
   );

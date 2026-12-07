@@ -1,0 +1,11 @@
+.solform { display: flex; flex-direction: column; gap: var(--s-2); }
+.solform__row { display: flex; gap: var(--s-3); }
+.solform__input { text-transform: uppercase; }
+.solform__input::placeholder { text-transform: none; }
+.solform__submit { width: auto; flex-shrink: 0; min-width: 140px; }
+.solform__notice { margin-top: var(--s-2); }
+
+@media (max-width: 560px) {
+  .solform__row { flex-direction: column; }
+  .solform__submit { width: 100%; }
+}

@@ -11,6 +11,9 @@ import './styles/tokens.css';
 import './styles/base.css';
 
 import App from './App';
+import { consumeResetParam } from './state/ProgressContext';
+
+consumeResetParam();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

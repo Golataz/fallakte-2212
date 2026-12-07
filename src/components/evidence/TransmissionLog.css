@@ -1,0 +1,181 @@
+/* Vergilbter Ausdruck mit abgerissener Unterkante */
+.txlog {
+  position: relative;
+  padding: var(--s-6) var(--s-6) calc(var(--s-6) + 14px);
+  color: var(--c-ink);
+  background:
+    var(--noise-paper),
+    repeating-linear-gradient(180deg, transparent 0 27px, rgba(42,35,24,0.035) 27px 28px),
+    radial-gradient(ellipse at 0% 0%, rgba(255,250,235,0.5), transparent 50%),
+    radial-gradient(ellipse at 100% 0%, rgba(120,90,45,0.22), transparent 45%),
+    radial-gradient(ellipse at 85% 100%, rgba(120,90,45,0.32), transparent 55%),
+    var(--c-paper);
+  background-blend-mode: multiply, normal, normal, normal, normal, normal;
+  box-shadow: 0 24px 40px -20px rgba(0,0,0,0.85);
+  /* Ausgefranste Unterkante */
+  clip-path: polygon(
+    0 0, 100% 0, 100% calc(100% - 9px),
+    96% 100%, 91% calc(100% - 7px), 86% calc(100% - 1px), 80% calc(100% - 8px),
+    73% calc(100% - 2px), 67% calc(100% - 10px), 60% calc(100% - 3px), 54% calc(100% - 8px),
+    47% 100%, 41% calc(100% - 6px), 34% calc(100% - 1px), 28% calc(100% - 9px),
+    21% calc(100% - 3px), 14% calc(100% - 8px), 8% calc(100% - 1px), 3% calc(100% - 7px), 0 calc(100% - 2px)
+  );
+  animation: txIn 500ms var(--ease) both;
+}
+@keyframes txIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.txlog__top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid rgba(42,35,24,0.4);
+  font-size: 10.5px;
+  color: var(--c-ink-soft);
+}
+.txlog__damaged {
+  color: var(--c-stamp);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+.txlog__title {
+  display: flex;
+  flex-direction: column;
+  margin: var(--s-5) 0 var(--s-4);
+}
+.txlog__code { font-size: 11px; color: var(--c-ink-soft); }
+.txlog__name {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.txlog__intro { font-size: 16px; line-height: 1.6; }
+.txlog__intro p + p { margin-top: var(--s-2); }
+
+.txlog__notice {
+  margin: var(--s-5) 0 var(--s-6);
+  padding: var(--s-4) var(--s-4) var(--s-4) var(--s-5);
+  border: 1px solid rgba(42,35,24,0.45);
+  border-left: 3px solid var(--c-ink);
+  background: rgba(255,248,228,0.35);
+}
+.txlog__notice-label {
+  display: block;
+  margin-bottom: var(--s-2);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--c-stamp);
+}
+.txlog__notice p {
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+/* Tabelle */
+.txlog__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--f-mono);
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.txlog__table th {
+  padding: 0 var(--s-3) var(--s-2);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-align: left;
+  color: var(--c-ink-soft);
+  border-bottom: 1.5px solid var(--c-ink);
+}
+.txlog__table td {
+  padding: 10px var(--s-3);
+  border-bottom: 1px dotted rgba(42,35,24,0.45);
+}
+.txlog__table tbody tr { animation: txRow 420ms var(--ease) both; }
+@keyframes txRow {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.txlog__table th:first-child, .txlog__table td:first-child { padding-left: 0; }
+.txlog__table th:last-child,  .txlog__table td:last-child  { padding-right: 0; }
+.txlog__id   { color: var(--c-ink-soft); white-space: nowrap; }
+.txlog__file { font-weight: 500; letter-spacing: 0.14em; }
+
+.txlog__foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--s-4);
+  font-size: 10px;
+  color: var(--c-ink-soft);
+  opacity: 0.75;
+}
+
+/* Stempel nach erfolgreicher Rekonstruktion */
+.txlog__stamp {
+  position: absolute;
+  top: 64px; right: 28px;
+  padding: 6px 14px;
+  border: 2px solid #3f6b3a;
+  border-radius: 3px;
+  color: #3f6b3a;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  transform: rotate(-8deg);
+  opacity: 0.78;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.txlog__stamp--new { animation: stampIn 520ms cubic-bezier(0.3, 1.4, 0.5, 1) 120ms both; }
+@keyframes stampIn {
+  from { opacity: 0; transform: rotate(-8deg) scale(1.9); }
+  to   { opacity: 0.78; transform: rotate(-8deg) scale(1); }
+}
+
+/* Smartphone: Einträge als kompakte Zeilen statt fünf Spalten */
+@media (max-width: 560px) {
+  .txlog { padding: var(--s-5) var(--s-4) calc(var(--s-5) + 12px); }
+  .txlog__name { font-size: 26px; overflow-wrap: anywhere; }
+  .txlog__intro, .txlog__notice p { font-size: 15px; }
+  .txlog__notice { padding: var(--s-3) var(--s-3) var(--s-3) var(--s-4); }
+  .txlog__stamp { top: 52px; right: 14px; font-size: 11px; }
+
+  .txlog__table, .txlog__table tbody { display: block; }
+  .txlog__table thead { display: none; }
+  .txlog__table { border-top: 1.5px solid var(--c-ink); }
+  .txlog__table tbody tr {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'id   file   status'
+      'chan chan   end';
+    column-gap: var(--s-3);
+    row-gap: 2px;
+    padding: 10px 0;
+    border-bottom: 1px dotted rgba(42,35,24,0.45);
+  }
+  .txlog__table td { padding: 0 !important; border: 0; }
+  .txlog__id     { grid-area: id; }
+  .txlog__file   { grid-area: file; }
+  .txlog__status { grid-area: status; text-align: right; font-size: 12px; }
+  .txlog__chan   { grid-area: chan; }
+  .txlog__end    { grid-area: end; text-align: right; }
+  .txlog__chan::before, .txlog__end::before {
+    content: attr(data-label) ' ';
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-ink-soft);
+  }
+  .txlog__chan, .txlog__end { font-size: 12.5px; }
+}

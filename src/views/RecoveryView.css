@@ -146,6 +146,8 @@
   .recovery__alert { padding: var(--s-4); font-size: 15px; }
   .recovery__memo { padding: var(--s-5) var(--s-4) var(--s-4); }
   .recovery__memo-text { font-size: 21px; }
+  /* Mehr Breite für Beweismittel-Dokumente */
+  .recovery .panel__body { padding-inline: var(--s-3); }
 }
 .recovery__back { white-space: nowrap; }
 @media (max-width: 640px) {

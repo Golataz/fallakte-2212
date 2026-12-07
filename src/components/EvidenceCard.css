@@ -1,0 +1,77 @@
+.evcard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 150px;
+  padding: 0;
+  border: 1px dashed var(--c-line-strong);
+  border-radius: 0;
+  background: rgba(10,13,18,0.55);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  transition: border-color 250ms var(--ease), background 250ms var(--ease), transform 250ms var(--ease);
+}
+.evcard__head {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  font-size: 10.5px;
+  color: var(--c-brass-dim);
+  border-bottom: 1px dashed var(--c-line);
+}
+.evcard__status { color: var(--c-faint); }
+.evcard__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  padding: var(--s-5) var(--s-4);
+  text-align: center;
+}
+.evcard__icon { color: var(--c-brass-dim); }
+.evcard__lines { display: flex; flex-direction: column; gap: 6px; width: 70%; }
+.evcard__lines span { height: 6px; background: rgba(255,255,255,0.045); }
+.evcard__lines span:nth-child(2) { width: 85%; }
+.evcard__lines span:nth-child(3) { width: 55%; }
+
+/* Anklickbare Beweismittel */
+button.evcard { cursor: pointer; }
+.evcard--available,
+.evcard--solved { border-style: solid; }
+.evcard--available { border-color: var(--c-brass-dim); background: rgba(196,165,109,0.04); }
+.evcard--available .evcard__head { border-bottom-style: solid; color: var(--c-brass-bright); }
+.evcard--available .evcard__status { color: var(--c-brass); }
+.evcard--available .evcard__icon { color: var(--c-brass); }
+.evcard--available:hover { border-color: var(--c-brass); background: rgba(196,165,109,0.08); transform: translateY(-2px); }
+
+.evcard--solved { border-color: rgba(138,167,123,0.45); }
+.evcard--solved .evcard__head { border-bottom-style: solid; border-bottom-color: rgba(138,167,123,0.25); color: var(--c-text-soft); }
+.evcard--solved .evcard__status { color: var(--c-ok); }
+.evcard--solved .evcard__icon { color: var(--c-ok); }
+.evcard--solved:hover { border-color: var(--c-ok); background: rgba(138,167,123,0.05); }
+
+.evcard--open { border-color: var(--c-brass) !important; background: rgba(196,165,109,0.09) !important; transform: none !important; }
+.evcard--open .evcard__status { color: var(--c-brass-bright) !important; }
+
+.evcard__title {
+  font-family: var(--f-body);
+  font-size: 15px;
+  color: var(--c-text);
+}
+.evcard__action {
+  font-size: 10px;
+  color: var(--c-muted);
+}
+.evcard--available .evcard__action { color: var(--c-brass); }
+
+/* Hinweis-Puls auf dem noch nicht geöffneten, verfügbaren Beweismittel */
+.evcard--available:not(.evcard--open) .evcard__icon { animation: evPulse 3s var(--ease) infinite; }
+@keyframes evPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+@media (max-width: 560px) {
+  .evcard { min-height: 112px; }
+  .evcard__body { padding: var(--s-4); }
+}

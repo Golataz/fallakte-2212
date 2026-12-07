@@ -1,0 +1,73 @@
+.viewer {
+  margin: 0 var(--s-5) var(--s-5);
+  border: 1px solid var(--c-line-strong);
+  background: var(--c-panel-raised);
+  scroll-margin-top: var(--s-5);
+  animation: viewIn 450ms var(--ease) both;
+}
+.viewer:focus { outline: none; }
+
+.viewer__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-3) var(--s-3) var(--s-5);
+  border-bottom: 1px solid var(--c-line);
+  background: rgba(196,165,109,0.05);
+  font-size: 11px;
+}
+.viewer__code  { color: var(--c-brass-bright); font-weight: 500; }
+.viewer__title { color: var(--c-text-soft); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viewer__state { font-size: 10px; white-space: nowrap; }
+.viewer__state--open { color: var(--c-brass); }
+.viewer__state--ok   { color: var(--c-ok); }
+.viewer__close {
+  padding: 6px 10px;
+  background: none;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  font-size: 10px;
+  color: var(--c-text-soft);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 200ms var(--ease), border-color 200ms var(--ease);
+}
+.viewer__close:hover { color: var(--c-brass-bright); border-color: var(--c-brass); }
+
+.viewer__doc {
+  padding: var(--s-6) var(--s-6) var(--s-5);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(196,165,109,0.06), transparent 70%),
+    #0e1218;
+}
+
+.viewer__console {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  padding: var(--s-5) var(--s-6) var(--s-6);
+  border-top: 1px solid var(--c-line-neutral);
+}
+
+.viewer__instruction {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--c-text);
+}
+.viewer__instruction-mark { font-size: 10.5px; color: var(--c-brass); }
+
+@media (max-width: 560px) {
+  .viewer { margin: 0 0 var(--s-4); border-left: 0; border-right: 0; }
+  .viewer__bar { flex-wrap: wrap; padding-left: var(--s-4); }
+  .viewer__title { flex-basis: 100%; order: 5; white-space: normal; }
+  .viewer__code { flex: 1; white-space: nowrap; }
+  .viewer__doc { padding: var(--s-4) var(--s-2); }
+  .viewer__console { padding: var(--s-4); gap: var(--s-4); }
+  .viewer__instruction { font-size: 16px; }
+}
