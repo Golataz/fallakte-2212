@@ -71,3 +71,15 @@
   .viewer__console { padding: var(--s-4); gap: var(--s-4); }
   .viewer__instruction { font-size: 16px; }
 }
+
+.viewer__stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  padding-top: var(--s-5);
+  border-top: 1px dashed var(--c-line-strong);
+  animation: viewIn 450ms var(--ease) both;
+}
+@media (max-width: 560px) {
+  .viewer__stage { gap: var(--s-4); padding-top: var(--s-4); }
+}

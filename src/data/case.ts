@@ -36,11 +36,13 @@ export interface EvidenceSlot {
   title: string;
   /** Verweis auf ein Rätsel in `puzzles/registry.tsx`. Ohne Rätsel bleibt die Karte versiegelt. */
   puzzleId?: string;
+  /** Wird erst freigeschaltet, wenn dieses Rätsel gelöst ist. */
+  requires?: string;
 }
 
 /** Beweismittel der Passwort-Wiederherstellung. */
 export const RECOVERY_EVIDENCE: EvidenceSlot[] = [
   { id: 'hnw-01', code: 'HNW-01', title: 'Übertragungsprotokoll', puzzleId: 'hnw-01' },
-  { id: 'hnw-02', code: 'HNW-02', title: 'Beweismittel 02' },
+  { id: 'hnw-02', code: 'HNW-02', title: 'Fotografische Spur', puzzleId: 'hnw-02', requires: 'hnw-01' },
   { id: 'hnw-03', code: 'HNW-03', title: 'Beweismittel 03' },
 ];

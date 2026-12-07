@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PuzzleEntry } from '../../puzzles/registry';
-import { verifySolution } from '../../puzzles/verify';
+import { canonicalSolution, verifySolution } from '../../puzzles/verify';
 import { usePuzzleProgress } from '../../state/ProgressContext';
 import { HintSequence } from './HintSequence';
 import { SolutionForm } from './SolutionForm';
@@ -12,12 +12,15 @@ interface Props {
   onClose: () => void;
 }
 
-/** Geöffnetes Beweismittel: Dokument, Analysehilfe, Eingabe bzw. Ergebnis. */
+/** Geöffnetes Beweismittel: Dokument, ggf. Vorstufe, Analysehilfe, Eingabe bzw. Ergebnis. */
 export function EvidenceViewer({ puzzle, onClose }: Props) {
-  const { definition: def, Document } = puzzle;
+  const { definition: def, Document, PreStage } = puzzle;
   const progress = usePuzzleProgress(def.id, def.hints.length);
   const [justSolved, setJustSolved] = useState(false);
   const ref = useRef<HTMLElement>(null);
+
+  // Eine Vorstufe gilt auch als erledigt, wenn das Rätsel schon gelöst ist.
+  const preStageDone = !PreStage || progress.stage >= 1 || progress.solved;
 
   useEffect(() => {
     ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -26,8 +29,37 @@ export function EvidenceViewer({ puzzle, onClose }: Props) {
 
   const handleSolved = () => {
     setJustSolved(true);
-    progress.markSolved();
+    progress.markSolved(canonicalSolution(def.id));
   };
+
+  const instruction = (
+    <p className="viewer__instruction">
+      <span className="viewer__instruction-mark mono" aria-hidden>{def.instructionLabel ?? 'Auftrag'}</span>
+      {def.instruction}
+    </p>
+  );
+
+  const hints = (
+    <HintSequence
+      hints={def.hints}
+      revealed={progress.hintsRevealed}
+      onReveal={progress.revealHint}
+      closed={progress.solved}
+    />
+  );
+
+  const finale = progress.solved ? (
+    <SuccessReport success={def.success} result={progress.result} animate={justSolved} />
+  ) : (
+    <SolutionForm
+      label={def.answer.label}
+      placeholder={def.answer.placeholder}
+      submitLabel={def.answer.submit}
+      failure={def.failure}
+      verify={(input) => verifySolution(def.id, input)}
+      onSolved={handleSolved}
+    />
+  );
 
   return (
     <section ref={ref} tabIndex={-1} className="viewer" aria-label={`${def.code} · ${def.title}`}>
@@ -47,29 +79,28 @@ export function EvidenceViewer({ puzzle, onClose }: Props) {
       </div>
 
       <div className="viewer__console">
-        <p className="viewer__instruction">
-          <span className="viewer__instruction-mark mono" aria-hidden>Auftrag</span>
-          {def.instruction}
-        </p>
-
-        <HintSequence
-          hints={def.hints}
-          revealed={progress.hintsRevealed}
-          onReveal={progress.revealHint}
-          closed={progress.solved}
-        />
-
-        {progress.solved ? (
-          <SuccessReport success={def.success} animate={justSolved} />
+        {PreStage ? (
+          <>
+            <PreStage
+              completed={preStageDone}
+              arrangement={progress.arrangement}
+              onArrange={progress.setArrangement}
+              onComplete={() => progress.completeStage(1)}
+            />
+            {hints}
+            {preStageDone && (
+              <div className="viewer__stage">
+                {instruction}
+                {finale}
+              </div>
+            )}
+          </>
         ) : (
-          <SolutionForm
-            label={def.answer.label}
-            placeholder={def.answer.placeholder}
-            submitLabel={def.answer.submit}
-            failure={def.failure}
-            verify={(input) => verifySolution(def.id, input)}
-            onSolved={handleSolved}
-          />
+          <>
+            {instruction}
+            {hints}
+            {finale}
+          </>
         )}
       </div>
     </section>

@@ -4,8 +4,10 @@ export interface PuzzleDefinition {
   /** Aktenzeichen des Beweismittels, z. B. „HNW-01“. */
   code: string;
   title: string;
-  /** Arbeitsauftrag unter dem Dokument. */
+  /** Arbeitsauftrag für die Lösungseingabe. */
   instruction: string;
+  /** Beschriftung über dem Arbeitsauftrag (Standard: „Auftrag“). */
+  instructionLabel?: string;
   /** Aufeinander aufbauende Hinweise, werden der Reihe nach angefordert. */
   hints: string[];
   answer: {
@@ -24,6 +26,8 @@ export interface PuzzleDefinition {
     title: string;
     subtitle: string;
     body: string[];
-    reference: string;
+    reference?: string;
+    /** Wenn gesetzt, wird das ermittelte Lösungswort mit dieser Beschriftung angezeigt. */
+    resultLabel?: string;
   };
 }

@@ -3,6 +3,7 @@ import {
   EMPTY_PROGRESS, EMPTY_PUZZLE, createLocalStore,
   type ProgressState, type ProgressStore, type PuzzleProgress,
 } from '../lib/progress';
+import { canonicalSolution } from '../puzzles/verify';
 
 /** Standard-Speicher. Für geräteübergreifenden Fortschritt hier einen anderen Store einsetzen. */
 export const defaultProgressStore = createLocalStore('fallakte-2212:progress');
@@ -10,7 +11,9 @@ export const defaultProgressStore = createLocalStore('fallakte-2212:progress');
 interface ProgressContextValue {
   state: ProgressState;
   revealHint: (puzzleId: string, maxHints: number) => void;
-  markSolved: (puzzleId: string) => void;
+  markSolved: (puzzleId: string, result?: string) => void;
+  completeStage: (puzzleId: string, stage: number) => void;
+  setArrangement: (puzzleId: string, ids: string[]) => void;
 }
 
 const ProgressContext = createContext<ProgressContextValue | null>(null);
@@ -58,11 +61,24 @@ export function ProgressProvider({
   }, []);
 
   // Idempotent: ein gelöstes Rätsel bleibt gelöst, der erste Zeitpunkt zählt.
-  const markSolved = useCallback((id: string) => {
-    setState((s) => updatePuzzle(s, id, (p) => (p.solvedAt ? p : { ...p, solvedAt: now() })));
+  const markSolved = useCallback((id: string, result?: string) => {
+    setState((s) => updatePuzzle(s, id, (p) =>
+      (p.solvedAt ? p : { ...p, solvedAt: now(), result: result ?? p.result })));
   }, []);
 
-  const value = useMemo(() => ({ state, revealHint, markSolved }), [state, revealHint, markSolved]);
+  const completeStage = useCallback((id: string, stage: number) => {
+    setState((s) => updatePuzzle(s, id, (p) => (p.stage >= stage ? p : { ...p, stage })));
+  }, []);
+
+  const setArrangement = useCallback((id: string, ids: string[]) => {
+    setState((s) => updatePuzzle(s, id, (p) =>
+      (p.arrangement && p.arrangement.join('|') === ids.join('|') ? p : { ...p, arrangement: [...ids] })));
+  }, []);
+
+  const value = useMemo(
+    () => ({ state, revealHint, markSolved, completeStage, setArrangement }),
+    [state, revealHint, markSolved, completeStage, setArrangement],
+  );
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }
 
@@ -76,16 +92,31 @@ export function useProgressState() {
   return useProgressContext().state;
 }
 
+/**
+ * Lösungswort eines bereits gelösten Beweismittels (z. B. HNW-02 für HNW-03).
+ * Stände von vor der Einführung von `result` greifen auf die bekannte Lösung zurück.
+ */
+export function usePuzzleResult(puzzleId: string): string | null {
+  const p = useProgressContext().state.puzzles[puzzleId];
+  if (!p?.solvedAt) return null;
+  return p.result ?? canonicalSolution(puzzleId) ?? null;
+}
+
 /** Fortschritt und Aktionen für ein einzelnes Rätsel. */
 export function usePuzzleProgress(puzzleId: string, maxHints: number) {
-  const { state, revealHint, markSolved } = useProgressContext();
+  const { state, revealHint, markSolved, completeStage, setArrangement } = useProgressContext();
   const p = state.puzzles[puzzleId] ?? EMPTY_PUZZLE;
   return {
     hintsRevealed: Math.min(p.hintsRevealed, maxHints),
     solved: !!p.solvedAt,
     solvedAt: p.solvedAt,
+    stage: p.stage,
+    arrangement: p.arrangement,
+    result: p.result,
     revealHint: () => revealHint(puzzleId, maxHints),
-    markSolved: () => markSolved(puzzleId),
+    markSolved: (result?: string) => markSolved(puzzleId, result),
+    completeStage: (stage: number) => completeStage(puzzleId, stage),
+    setArrangement: (ids: string[]) => setArrangement(puzzleId, ids),
   };
 }
 

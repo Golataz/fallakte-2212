@@ -3,10 +3,12 @@ import './SuccessReport.css';
 
 interface Props {
   success: PuzzleDefinition['success'];
+  /** Gespeichertes Lösungswort – wird nur bei gesetztem `success.resultLabel` angezeigt. */
+  result?: string | null;
   animate: boolean;
 }
 
-export function SuccessReport({ success, animate }: Props) {
+export function SuccessReport({ success, result, animate }: Props) {
   return (
     <section className={`success${animate ? ' success--new' : ''}`} role="status" aria-live="polite">
       <svg className="success__seal" width="54" height="54" viewBox="0 0 54 54" aria-hidden>
@@ -20,9 +22,18 @@ export function SuccessReport({ success, animate }: Props) {
         <div className="success__body">
           {success.body.map((p) => <p key={p}>{p}</p>)}
         </div>
-        <p className="success__ref mono">
-          <span aria-hidden>→</span> {success.reference}
-        </p>
+        {success.resultLabel && result && (
+          <div className="success__result">
+            <span className="success__result-label mono">{success.resultLabel}</span>
+            <span className="success__result-value mono">{result}</span>
+            <span className="success__result-note mono">Im Ermittlungsdatensatz gespeichert</span>
+          </div>
+        )}
+        {success.reference && (
+          <p className="success__ref mono">
+            <span aria-hidden>→</span> {success.reference}
+          </p>
+        )}
       </div>
     </section>
   );

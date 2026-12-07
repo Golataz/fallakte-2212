@@ -12,6 +12,12 @@ export interface PuzzleProgress {
   hintsRevealed: number;
   /** ISO-Zeitpunkt der Lösung, `null` solange ungelöst. */
   solvedAt: string | null;
+  /** Anzahl abgeschlossener Vorstufen (z. B. Bildsortierung bei HNW-02). */
+  stage: number;
+  /** Zwischenstand einer Sortieraufgabe (IDs in der gewählten Reihenfolge). */
+  arrangement: string[] | null;
+  /** Ermitteltes Lösungswort – wird von späteren Beweismitteln benötigt. */
+  result: string | null;
 }
 
 export interface ProgressState {
@@ -22,7 +28,9 @@ export interface ProgressState {
 
 export const EMPTY_PROGRESS: ProgressState = { version: 1, puzzles: {}, updatedAt: null };
 
-export const EMPTY_PUZZLE: PuzzleProgress = { hintsRevealed: 0, solvedAt: null };
+export const EMPTY_PUZZLE: PuzzleProgress = {
+  hintsRevealed: 0, solvedAt: null, stage: 0, arrangement: null, result: null,
+};
 
 export interface ProgressStore {
   load(): Promise<ProgressState>;
@@ -31,6 +39,11 @@ export interface ProgressStore {
   /** Optional: sofort verfügbarer Stand (vermeidet Flackern beim Start). */
   loadSync?(): ProgressState;
 }
+
+const count = (v: unknown) => {
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+};
 
 /** Prüft gespeicherte Daten und verwirft alles, was nicht ins Modell passt. */
 export function sanitizeProgress(raw: unknown): ProgressState {
@@ -41,11 +54,14 @@ export function sanitizeProgress(raw: unknown): ProgressState {
   const puzzles: Record<string, PuzzleProgress> = {};
   for (const [id, p] of Object.entries(r.puzzles)) {
     if (!p || typeof p !== 'object') continue;
-    const hints = Number((p as PuzzleProgress).hintsRevealed);
-    const solvedAt = (p as PuzzleProgress).solvedAt;
+    const q = p as Partial<PuzzleProgress>;
     puzzles[id] = {
-      hintsRevealed: Number.isFinite(hints) && hints > 0 ? Math.floor(hints) : 0,
-      solvedAt: typeof solvedAt === 'string' ? solvedAt : null,
+      hintsRevealed: count(q.hintsRevealed),
+      solvedAt: typeof q.solvedAt === 'string' ? q.solvedAt : null,
+      stage: count(q.stage),
+      arrangement: Array.isArray(q.arrangement) && q.arrangement.every((x) => typeof x === 'string')
+        ? q.arrangement : null,
+      result: typeof q.result === 'string' ? q.result : null,
     };
   }
   return { version: 1, puzzles, updatedAt: typeof r.updatedAt === 'string' ? r.updatedAt : null };
@@ -60,6 +76,9 @@ export function mergeProgress(a: ProgressState, b: ProgressState): ProgressState
     puzzles[id] = {
       hintsRevealed: Math.max(pa.hintsRevealed, pb.hintsRevealed),
       solvedAt: solved[0] ?? null,
+      stage: Math.max(pa.stage, pb.stage),
+      arrangement: pa.arrangement ?? pb.arrangement,
+      result: pa.result ?? pb.result,
     };
   }
   const updated = [a.updatedAt, b.updatedAt].filter((s): s is string => !!s).sort();

@@ -1,0 +1,46 @@
+.ephoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #0b0e13;
+}
+.ephoto__img, .ephoto .sketch {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.ephoto__img { filter: saturate(0.9) contrast(1.02); }
+
+.ephoto__markers { position: absolute; inset: 0; pointer-events: none; }
+.ephoto__marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 24px; height: 24px;
+  background: rgba(14,18,24,0.82);
+  border: 1px solid var(--c-brass);
+  color: var(--c-brass-bright);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+.ephoto--thumb .ephoto__marker {
+  width: 15px; height: 15px;
+  font-size: 9px;
+  border-width: 1px;
+}
+
+.ephoto__id {
+  position: absolute;
+  left: 8px; bottom: 6px;
+  padding: 2px 6px;
+  background: rgba(10,13,18,0.75);
+  font-size: 10px;
+  color: var(--c-text-soft);
+}
+.ephoto--thumb .ephoto__id { display: none; }

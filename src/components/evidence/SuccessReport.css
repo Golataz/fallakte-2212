@@ -49,6 +49,24 @@
   color: var(--c-brass-bright);
 }
 
+.success__result {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: var(--s-4);
+  padding: var(--s-3) var(--s-5) var(--s-3) var(--s-4);
+  border: 1px solid var(--c-brass);
+  background: rgba(196,165,109,0.06);
+}
+.success__result-label { font-size: 10px; color: var(--c-muted); }
+.success__result-value {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  color: var(--c-brass-bright);
+}
+.success__result-note { font-size: 9.5px; color: var(--c-faint); }
+
 /* Animation nur direkt nach dem Lösen */
 .success--new { animation: viewIn 500ms var(--ease) both; }
 .success--new .success__ring  { animation: ringDraw 900ms var(--ease) 150ms both; }
@@ -57,6 +75,7 @@
 .success--new .success__title    { animation-delay: 300ms; }
 .success--new .success__subtitle { animation-delay: 420ms; }
 .success--new .success__body     { animation-delay: 560ms; }
+.success--new .success__result   { animation-delay: 800ms; }
 .success--new .success__ref      { animation-delay: 900ms; }
 @keyframes ringDraw  { from { stroke-dashoffset: 151; } to { stroke-dashoffset: 0; } }
 @keyframes checkDraw { from { stroke-dashoffset: 30; }  to { stroke-dashoffset: 0; } }

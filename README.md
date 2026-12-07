@@ -33,6 +33,8 @@ src/
 
 - **Passwort aktivieren:** `npm run hash -- "passwort"` ausführen und den Hash als `ACCESS_PASSWORD_HASH` in `src/data/case.ts` eintragen. Der Quelltext ist öffentlich – niemals Klartext-Lösungen eintragen.
 - **Neues Rätsel (z. B. HNW-02):** Inhalt als `puzzles/hnw02.ts` anlegen (Struktur wie `hnw01.ts`), in `puzzles/registry.tsx` und `puzzles/verify.ts` eintragen und in `RECOVERY_EVIDENCE` (`data/case.ts`) bei der Karte `puzzleId` setzen. Ohne `puzzleId` bleibt eine Karte versiegelt.
+- **HNW-02 – Fotos:** Die sechs Aufnahmen gehören nach `public/evidence/hnw-02/` (Dateinamen siehe `LIESMICH.txt` dort). Fehlt ein Bild, zeigt die Seite eine schematische Skizze. Lösung, Bildprompts und Positionen der Markierungen: `docs/hnw-02-loesung-und-bildprompts.md` (nur lokal, nicht im Repo).
+- **Ergebnisse für spätere Beweismittel:** `usePuzzleResult('hnw-02')` liefert das gespeicherte Lösungswort.
 - **Fortschritt:** liegt im Browser unter dem localStorage-Schlüssel `fallakte-2212:progress`. Zum Testen `?reset` an die Adresse hängen (z. B. `…/fallakte-2212/?reset#/recovery`), dann ist alles wieder auf Anfang.
 - **Geräteübergreifend speichern:** einen eigenen `ProgressStore` (siehe `lib/progress.ts`) schreiben und an `<ProgressProvider store={…}>` übergeben. `mergeProgress` führt lokale und entfernte Stände zusammen.
 - **Sicherheit:** Die Rätselprüfung läuft im Browser und ist nicht manipulationssicher – Lösungen stehen lesbar im Quelltext. Für ein privates Spiel genügt das; `puzzles/verify.ts` kann später auf eine Serverfunktion umgestellt werden.

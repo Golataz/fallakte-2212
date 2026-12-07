@@ -17,6 +17,7 @@ export function EvidenceBoard({ slots }: Props) {
 
   const statusOf = (slot: EvidenceSlot): EvidenceStatus => {
     if (!slot.puzzleId || !PUZZLES[slot.puzzleId]) return 'sealed';
+    if (slot.requires && !progress.puzzles[slot.requires]?.solvedAt) return 'sealed';
     return progress.puzzles[slot.puzzleId]?.solvedAt ? 'solved' : 'available';
   };
 
