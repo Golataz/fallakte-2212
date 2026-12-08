@@ -2,10 +2,13 @@ import type { ComponentType } from 'react';
 import type { PuzzleDefinition } from './types';
 import { HNW01, HNW01_LOG } from './hnw01';
 import { HNW02, HNW02_SEQUENCE, HNW02_SERIES } from './hnw02';
+import { HNW03, HNW03_MAP, HNW03_ROUTE } from './hnw03';
 import { verifySequence } from './verify';
 import { TransmissionLog } from '../components/evidence/TransmissionLog';
 import { PhotoRecord } from '../components/evidence/PhotoRecord';
 import { PhotoSequencer } from '../components/evidence/PhotoSequencer';
+import { RouteRecord } from '../components/evidence/RouteRecord';
+import { RoutePlanner } from '../components/evidence/RoutePlanner';
 
 export interface DocumentProps {
   solved: boolean;
@@ -42,6 +45,18 @@ export const PUZZLES: Record<string, PuzzleEntry> = {
         series={HNW02_SERIES}
         solvedOrder={HNW02_SEQUENCE}
         verify={(ids) => verifySequence(HNW02.id, ids)}
+        {...props}
+      />
+    ),
+  },
+  [HNW03.id]: {
+    definition: HNW03,
+    Document: (props) => <RouteRecord map={HNW03_MAP} {...props} />,
+    PreStage: (props) => (
+      <RoutePlanner
+        map={HNW03_MAP}
+        solvedRoute={HNW03_ROUTE}
+        verify={(ids) => verifySequence(HNW03.id, ids)}
         {...props}
       />
     ),

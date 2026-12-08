@@ -44,5 +44,5 @@ export interface EvidenceSlot {
 export const RECOVERY_EVIDENCE: EvidenceSlot[] = [
   { id: 'hnw-01', code: 'HNW-01', title: 'Übertragungsprotokoll', puzzleId: 'hnw-01' },
   { id: 'hnw-02', code: 'HNW-02', title: 'Fotografische Spur', puzzleId: 'hnw-02', requires: 'hnw-01' },
-  { id: 'hnw-03', code: 'HNW-03', title: 'Beweismittel 03' },
+  { id: 'hnw-03', code: 'HNW-03', title: 'Verschlüsselte Reiseroute', puzzleId: 'hnw-03', requires: 'hnw-02' },
 ];

@@ -1,0 +1,118 @@
+/* Handgezeichnete Karte (HNW-03) – Tinte auf Papier */
+.rmap {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--c-ink);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rmap__river-edge {
+  fill: none;
+  stroke: rgba(42,35,24,0.55);
+  stroke-width: 66;
+  stroke-linecap: butt;
+}
+.rmap__river {
+  fill: none;
+  stroke: #b9c0ad;
+  stroke-width: 62;
+  stroke-linecap: butt;
+}
+.rmap__river-label {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 22px;
+  letter-spacing: 0.3em;
+  fill: rgba(42,35,24,0.55);
+}
+
+.rmap__edge {
+  stroke: var(--c-ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  transition: stroke 250ms var(--ease), stroke-width 250ms var(--ease);
+}
+.rmap__edge--faehre { stroke-dasharray: 9 8; stroke-width: 2.4; }
+.rmap__edge--route { stroke: var(--c-stamp); stroke-width: 5.5; }
+
+/* Stationen */
+.rmap__station { outline: none; }
+.rmap__station--interactive { cursor: pointer; }
+.rmap__hit { fill: transparent; }
+.rmap__disc {
+  fill: #f3e6c6;
+  stroke: var(--c-ink);
+  stroke-width: 2.4;
+  transition: stroke 200ms var(--ease), fill 200ms var(--ease);
+}
+.rmap__glyph { color: var(--c-ink); }
+
+.rmap__num rect {
+  fill: #f3e6c6;
+  stroke: var(--c-ink);
+  stroke-width: 1.6;
+}
+.rmap__num text,
+.rmap__letter text,
+.rmap__order text,
+.rmap__insc-mark text {
+  font-family: var(--f-mono);
+  font-weight: 600;
+  text-anchor: middle;
+}
+.rmap__num text { font-size: 16px; fill: var(--c-ink); }
+
+.rmap__letter circle { fill: var(--c-ink); }
+.rmap__letter text { font-size: 15px; fill: #f3e6c6; }
+
+.rmap__name {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 23px;
+  text-anchor: middle;
+  fill: var(--c-ink);
+  paint-order: stroke;
+  stroke: rgba(233,216,176,0.85);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.rmap__order circle { fill: var(--c-stamp); }
+.rmap__order text { font-size: 13px; fill: #fff4e0; }
+
+.rmap__station--route .rmap__disc { stroke: var(--c-stamp); stroke-width: 3.6; fill: #f6dcc4; }
+.rmap__station--muted { opacity: 0.5; }
+.rmap__station--interactive:hover .rmap__disc { fill: #fff3d6; }
+.rmap__station--interactive:focus-visible .rmap__disc {
+  stroke: var(--c-brass-dim);
+  stroke-width: 5;
+}
+.rmap__station--interactive:focus-visible { opacity: 1; }
+
+.rmap__insc-mark circle { fill: none; stroke: var(--c-ink); stroke-width: 1.6; }
+.rmap__insc-mark text { font-size: 14px; fill: var(--c-ink); font-style: italic; }
+
+.rmap__cartouche rect {
+  fill: rgba(243,230,198,0.92);
+  stroke: var(--c-ink);
+  stroke-width: 1.6;
+  stroke-dasharray: 2 3;
+}
+.rmap__cartouche-label {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: var(--c-ink-soft);
+}
+.rmap__cartouche-text {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 20px;
+  fill: var(--c-ink);
+}
+
+.rmap--confirmed .rmap__station:not(.rmap__station--route) { opacity: 0.55; }

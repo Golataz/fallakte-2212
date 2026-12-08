@@ -1,0 +1,53 @@
+.routerec__rules {
+  padding-top: var(--s-4);
+  border-top: 1.5px solid var(--c-ink);
+}
+.routerec__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.routerec__list li {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: var(--s-2);
+  padding: 6px 0;
+  border-bottom: 1px dotted rgba(42,35,24,0.4);
+}
+.routerec__nr {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-stamp);
+  padding-top: 3px;
+}
+
+.routerec__legend { margin-top: var(--s-5); }
+.routerec__keys {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  font-size: 15px;
+}
+.routerec__keys li { display: flex; align-items: center; gap: var(--s-2); }
+.routerec__icon { width: 24px; height: 24px; color: var(--c-ink); flex-shrink: 0; }
+.routerec__line { stroke: var(--c-ink); stroke-width: 2.6; stroke-linecap: round; }
+.routerec__line--faehre { stroke-dasharray: 5 4; }
+
+.routerec__keynote { margin-top: var(--s-3); font-size: 15px; font-style: italic; }
+.routerec__chip {
+  display: inline-grid;
+  place-items: center;
+  width: 20px; height: 20px;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+  vertical-align: 2px;
+}
+.routerec__chip--num { border: 1.5px solid var(--c-ink); }
+.routerec__chip--letter { border-radius: 50%; background: var(--c-ink); color: #f3e6c6; }

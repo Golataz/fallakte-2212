@@ -1,6 +1,7 @@
 import { normalize } from '../lib/hash';
 import { HNW01 } from './hnw01';
 import { HNW02, HNW02_SEQUENCE } from './hnw02';
+import { HNW03, HNW03_ROUTE } from './hnw03';
 
 /**
  * Lösungsprüfung. Bewusst asynchron, damit sie später ohne Umbau der
@@ -14,11 +15,13 @@ export type SequenceVerifier = (puzzleId: string, ids: string[]) => Promise<bool
 const SOLUTIONS: Record<string, string> = {
   [HNW01.id]: HNW01.solution,
   [HNW02.id]: HNW02.solution,
+  [HNW03.id]: HNW03.solution,
 };
 
 /** Lösungen von Sortier-Vorstufen. */
 const SEQUENCES: Record<string, string[]> = {
   [HNW02.id]: HNW02_SEQUENCE,
+  [HNW03.id]: HNW03_ROUTE,
 };
 
 export const verifyLocally: Verifier = async (puzzleId, input) => {
