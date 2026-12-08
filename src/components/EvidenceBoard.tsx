@@ -4,14 +4,17 @@ import { PUZZLES } from '../puzzles/registry';
 import { useProgressState } from '../state/ProgressContext';
 import { EvidenceCard } from './EvidenceCard';
 import { EvidenceViewer } from './evidence/EvidenceViewer';
+import { FinalStage } from './FinalStage';
 import './EvidenceBoard.css';
 
 interface Props {
   slots: EvidenceSlot[];
+  /** Nach dem endgültigen Passwort: weiter ins Untersuchungssystem. */
+  onAccess: () => void;
 }
 
 /** Beweismittel der Sicherheitsprüfung: Karten, geöffnetes Beweismittel, Gesamtantwort. */
-export function EvidenceBoard({ slots }: Props) {
+export function EvidenceBoard({ slots, onAccess }: Props) {
   const progress = useProgressState();
   const [openId, setOpenId] = useState<string | null>(null);
 
@@ -22,6 +25,7 @@ export function EvidenceBoard({ slots }: Props) {
   };
 
   const solvedCount = slots.filter((s) => statusOf(s) === 'solved').length;
+  const allSolved = solvedCount === slots.length;
   const openSlot = slots.find((s) => s.id === openId);
   const openPuzzle = openSlot?.puzzleId ? PUZZLES[openSlot.puzzleId] : undefined;
 
@@ -63,18 +67,24 @@ export function EvidenceBoard({ slots }: Props) {
 
       {openPuzzle && <EvidenceViewer key={openPuzzle.definition.id} puzzle={openPuzzle} onClose={close} />}
 
-      <form className="puzzle__answer" onSubmit={(e) => e.preventDefault()}>
-        <label htmlFor="answer" className="field__label mono">Antwort der Sicherheitsprüfung</label>
-        <div className="puzzle__answer-row">
-          <input id="answer" className="field__input" placeholder="Eingabe gesperrt" disabled />
-          <button type="submit" className="btn btn--ghost puzzle__submit" disabled>Prüfen</button>
-        </div>
-      </form>
+      {allSolved ? (
+        <FinalStage slots={slots} onEnter={onAccess} />
+      ) : (
+        <>
+          <form className="puzzle__answer" onSubmit={(e) => e.preventDefault()}>
+            <label htmlFor="answer" className="field__label mono">Antwort der Sicherheitsprüfung</label>
+            <div className="puzzle__answer-row">
+              <input id="answer" className="field__input" placeholder="Eingabe gesperrt" disabled />
+              <button type="submit" className="btn btn--ghost puzzle__submit" disabled>Prüfen</button>
+            </div>
+          </form>
 
-      <p className="puzzle__pending mono">
-        <span className="puzzle__cursor" aria-hidden />
-        Modul in Vorbereitung – Beweismittel werden noch zugestellt
-      </p>
+          <p className="puzzle__pending mono">
+            <span className="puzzle__cursor" aria-hidden />
+            Gesperrt – Auswertung aller Beweismittel erforderlich
+          </p>
+        </>
+      )}
     </div>
   );
 }

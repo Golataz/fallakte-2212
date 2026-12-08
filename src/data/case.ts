@@ -22,11 +22,13 @@ export const CHAPTERS = [
 
 /**
  * SHA-256-Hash des Zugangspassworts (kleingeschrieben, ohne Leerzeichen am Rand).
- * Solange `null`, schlägt jede Anmeldung fehl.
+ * Solange `null`, schlägt jede Anmeldung fehl. Dasselbe Passwort ist die Lösung
+ * des letzten Schritts der Passwort-Wiederherstellung (puzzles/final.ts).
  * Der Quelltext ist öffentlich lesbar – deshalb NIE das Klartext-Passwort eintragen.
  * Hash erzeugen:  npm run hash -- "dein passwort"
  */
-export const ACCESS_PASSWORD_HASH: string | null = null;
+export const ACCESS_PASSWORD_HASH: string | null =
+  '07451b2a9944a5b6c9b9ffc05c550cf61deca5212836d7de52e8718e8348a7fd';
 
 export type EvidenceStatus = 'sealed' | 'available' | 'solved';
 

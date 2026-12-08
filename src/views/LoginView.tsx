@@ -3,14 +3,18 @@ import { Panel } from '../components/Panel';
 import { CaseFileCover } from '../components/CaseFileCover';
 import { ACCESS_PASSWORD_HASH, CASE } from '../data/case';
 import { matchesHash } from '../lib/hash';
+import { ACCESS_ID } from '../puzzles/final';
+import { usePuzzleProgress } from '../state/ProgressContext';
 import '../components/Form.css';
 import './LoginView.css';
 
 interface Props {
   onForgotPassword: () => void;
+  onAuthenticated: () => void;
 }
 
-export function LoginView({ onForgotPassword }: Props) {
+export function LoginView({ onForgotPassword, onAuthenticated }: Props) {
+  const access = usePuzzleProgress(ACCESS_ID, 0);
   const [password, setPassword] = useState('');
   const [attempts, setAttempts] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -28,7 +32,11 @@ export function LoginView({ onForgotPassword }: Props) {
     window.setTimeout(async () => {
       const ok = await verdict;
       setChecking(false);
-      if (ok) return; // Weiterleitung folgt, sobald das Rätsel existiert.
+      if (ok) {
+        access.markSolved();
+        onAuthenticated();
+        return;
+      }
 
       setAttempts((n) => n + 1);
       setShakeKey((k) => k + 1);

@@ -1,20 +1,35 @@
 import { Panel } from '../components/Panel';
 import { EvidenceBoard } from '../components/EvidenceBoard';
 import { CASE, RECOVERY_EVIDENCE } from '../data/case';
+import { ACCESS_ID } from '../puzzles/final';
+import { useProgressState } from '../state/ProgressContext';
 import '../components/Form.css';
 import './RecoveryView.css';
 
 interface Props {
   onBack: () => void;
+  onAccess: () => void;
 }
 
-const STEPS = [
-  { code: '01', label: 'Automatische Wiederherstellung', state: 'Fehlgeschlagen', tone: 'alert' },
-  { code: '02', label: 'Sicherheitsprüfung', state: 'Ausstehend', tone: 'active' },
-  { code: '03', label: 'Zugang wiederherstellen', state: 'Gesperrt', tone: 'idle' },
-] as const;
+type Tone = 'alert' | 'active' | 'idle' | 'ok';
 
-export function RecoveryView({ onBack }: Props) {
+export function RecoveryView({ onBack, onAccess }: Props) {
+  const { puzzles } = useProgressState();
+  const checked = RECOVERY_EVIDENCE.every((s) => !!puzzles[s.puzzleId ?? s.id]?.solvedAt);
+  const restored = !!puzzles[ACCESS_ID]?.solvedAt;
+
+  const STEPS: { code: string; label: string; state: string; tone: Tone }[] = [
+    { code: '01', label: 'Automatische Wiederherstellung', state: 'Fehlgeschlagen', tone: 'alert' },
+    checked
+      ? { code: '02', label: 'Sicherheitsprüfung', state: 'Bestanden', tone: 'ok' }
+      : { code: '02', label: 'Sicherheitsprüfung', state: 'Ausstehend', tone: 'active' },
+    restored
+      ? { code: '03', label: 'Zugang wiederherstellen', state: 'Wiederhergestellt', tone: 'ok' }
+      : checked
+        ? { code: '03', label: 'Zugang wiederherstellen', state: 'Passwort erforderlich', tone: 'active' }
+        : { code: '03', label: 'Zugang wiederherstellen', state: 'Gesperrt', tone: 'idle' },
+  ];
+
   return (
     <div className="recovery view-enter">
       <nav className="recovery__crumbs mono" aria-label="Pfad">
@@ -60,7 +75,7 @@ export function RecoveryView({ onBack }: Props) {
           </div>
         </section>
 
-        <EvidenceBoard slots={RECOVERY_EVIDENCE} />
+        <EvidenceBoard slots={RECOVERY_EVIDENCE} onAccess={onAccess} />
       </Panel>
     </div>
   );

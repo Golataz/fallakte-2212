@@ -1,0 +1,74 @@
+.final {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  padding: var(--s-5);
+  border-top: 1px solid var(--c-line);
+  animation: viewIn 500ms var(--ease) both;
+}
+.final__label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--c-brass);
+}
+.final__sub {
+  margin-bottom: var(--s-2);
+  font-size: 10px;
+  color: var(--c-muted);
+}
+
+/* Die drei Antworten */
+.final__tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+.final__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: var(--s-4) var(--s-3);
+  border: 1px solid rgba(138,167,123,0.35);
+  background: rgba(138,167,123,0.05);
+  text-align: center;
+  animation: viewIn 520ms var(--ease) both;
+}
+.final__tile-code { font-size: 10px; color: var(--c-ok); white-space: nowrap; }
+.final__tile-word {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--c-brass-bright);
+  padding-left: 0.24em; /* Ausgleich für die Laufweite */
+}
+.final__tile-title { font-size: 13px; color: var(--c-text-soft); line-height: 1.3; }
+
+/* Nachricht der Fallakte */
+.final__memo-wrap { display: flex; justify-content: center; padding-top: var(--s-2); }
+.final__memo { transform: rotate(-0.5deg); max-width: 600px; }
+.final__message p {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.final__message p + p { margin-top: var(--s-3); }
+.final__message p:last-child { font-style: italic; }
+
+.final__done { display: flex; flex-direction: column; gap: var(--s-4); }
+.final__enter { align-self: flex-start; width: auto; min-width: 280px; }
+
+@media (max-width: 640px) {
+  .final { padding: var(--s-4); }
+  .final__tiles { grid-template-columns: 1fr; }
+  .final__tile { flex-direction: row; justify-content: space-between; text-align: left; padding: var(--s-3) var(--s-4); }
+  .final__tile-word { order: 3; font-size: 18px; }
+  .final__tile-title { flex: 1; }
+  .final__message p { font-size: 19px; }
+  .final__enter { align-self: stretch; min-width: 0; }
+}

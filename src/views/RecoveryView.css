@@ -43,6 +43,8 @@
 .recovery__step--active .recovery__step-label { color: var(--c-text); }
 .recovery__step--active .recovery__step-state { color: var(--c-brass-bright); }
 .recovery__step--idle   .recovery__step-state { color: var(--c-faint); }
+.recovery__step--ok     { border-top-color: var(--c-ok); }
+.recovery__step--ok     .recovery__step-state { color: var(--c-ok); }
 
 /* Systemmeldung */
 .recovery__alert {
@@ -141,6 +143,7 @@
   .recovery__step--alert  { border-left-color: var(--c-alert) !important; }
   .recovery__step--active { border-left-color: var(--c-brass) !important; }
   .recovery__step--idle   { border-left-color: transparent !important; }
+  .recovery__step--ok     { border-left-color: var(--c-ok) !important; }
   .recovery__step-label { flex: 1; }
   .recovery__step-state { margin-top: 0; }
   .recovery__alert { padding: var(--s-4); font-size: 15px; }
