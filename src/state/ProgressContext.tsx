@@ -123,11 +123,21 @@ export function usePuzzleProgress(puzzleId: string, maxHints: number) {
 /**
  * Test-Hilfe: `?reset` in der Adresse löscht den gespeicherten Fortschritt
  * und entfernt den Parameter wieder aus der Adresse.
+ * `?reset=kapitel-1` setzt nur die Rätsel von Kapitel I zurück (Ids „k1-…“).
  */
+const RESET_SCOPES: Record<string, string> = { 'kapitel-1': 'k1-' };
+
 export function consumeResetParam(store: ProgressStore = defaultProgressStore) {
   const url = new URL(window.location.href);
   if (!url.searchParams.has('reset')) return;
-  void store.clear();
+  const prefix = RESET_SCOPES[url.searchParams.get('reset') ?? ''];
+  if (prefix && store.loadSync) {
+    const state = store.loadSync();
+    const puzzles = Object.fromEntries(Object.entries(state.puzzles).filter(([id]) => !id.startsWith(prefix)));
+    void store.save({ ...state, puzzles, updatedAt: new Date().toISOString() });
+  } else {
+    void store.clear();
+  }
   url.searchParams.delete('reset');
   window.history.replaceState(null, '', url.pathname + url.search + url.hash);
 }
