@@ -241,6 +241,17 @@
 .cdoc__list li + li { margin-top: var(--s-2); }
 .cdoc__list li::before { content: '–'; position: absolute; left: 0; color: var(--c-ink-soft); }
 
+.cdoc__claims { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--s-2); }
+.cdoc__claims li { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 2px var(--s-2); }
+.cdoc__claim-no { font-size: 11px; padding-top: 4px; color: var(--c-ink-soft); }
+.cdoc__claim-no::before { content: 'Satz '; }
+.cdoc__claim--refuted .cdoc__claim-text { text-decoration: line-through; text-decoration-color: rgba(150,40,30,0.75); text-decoration-thickness: 1.5px; color: rgba(42,35,24,0.6); }
+.cdoc__claim-mark {
+  grid-column: 2; justify-self: start;
+  padding: 0 6px; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--c-stamp); border: 1px solid currentColor; transform: rotate(-1.5deg);
+}
+
 .cdoc__para--em { font-weight: 600; border-top: 1px solid rgba(42,35,24,0.35); padding-top: var(--s-3); }
 
 .cdoc__quote {

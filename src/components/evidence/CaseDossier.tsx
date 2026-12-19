@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { CaseDocument, DocBlock } from '../../puzzles/k1bw01';
+import type { CaseDocument, Claim, DocBlock } from '../../puzzles/k1bw01';
 import { CASE } from '../../data/case';
 import './CaseDossier.css';
 
@@ -7,6 +7,9 @@ interface Props {
   assignment: { code: string; title: string; task: string };
   documents: CaseDocument[];
   questions: string[];
+  /** Angaben für Blöcke vom Typ „claims“ und welche davon schon widerlegt sind. */
+  claims?: Claim[];
+  refuted?: string[];
   solved: boolean;
   justSolved: boolean;
 }
@@ -22,7 +25,9 @@ function Emblem() {
   );
 }
 
-function Block({ block }: { block: DocBlock }) {
+interface ClaimState { claims: Claim[]; refuted: string[] }
+
+function Block({ block, cs }: { block: DocBlock; cs: ClaimState }) {
   switch (block.type) {
     case 'fields':
       return (
@@ -64,10 +69,27 @@ function Block({ block }: { block: DocBlock }) {
           <p>{block.text}</p>
         </div>
       );
+    case 'claims':
+      return (
+        <ol className="cdoc__claims">
+          {block.ids.map((id) => {
+            const c = cs.claims.find((x) => x.id === id);
+            if (!c) return null;
+            const off = cs.refuted.includes(id);
+            return (
+              <li key={id} className={off ? 'cdoc__claim--refuted' : undefined}>
+                <span className="cdoc__claim-no mono">{c.no}</span>
+                <span className="cdoc__claim-text">{c.text}</span>
+                {off && <span className="cdoc__claim-mark mono">Widerlegt · Dok. {c.refutedBy}</span>}
+              </li>
+            );
+          })}
+        </ol>
+      );
   }
 }
 
-function DocumentSheet({ doc, index, total }: { doc: CaseDocument; index: number; total: number }) {
+function DocumentSheet({ doc, index, total, cs }: { doc: CaseDocument; index: number; total: number; cs: ClaimState }) {
   return (
     <article className={`cdoc cdoc--${doc.style}`} data-doc={doc.letter} aria-labelledby={`cdoc-${doc.letter}`}>
       <header className="cdoc__letterhead">
@@ -88,7 +110,7 @@ function DocumentSheet({ doc, index, total }: { doc: CaseDocument; index: number
       <h4 id={`cdoc-${doc.letter}`} className="cdoc__title">{doc.title}</h4>
 
       <div className="cdoc__body">
-        {doc.blocks.map((b, i) => <Block key={i} block={b} />)}
+        {doc.blocks.map((b, i) => <Block key={i} block={b} cs={cs} />)}
       </div>
 
       <footer className="cdoc__foot mono">
@@ -102,7 +124,7 @@ function DocumentSheet({ doc, index, total }: { doc: CaseDocument; index: number
 }
 
 /** Ermittlungsakte mit mehreren Unterlagen, die einzeln geöffnet werden. */
-export function CaseDossier({ assignment, documents, questions, solved, justSolved }: Props) {
+export function CaseDossier({ assignment, documents, questions, claims = [], refuted = [], solved, justSolved }: Props) {
   const [active, setActive] = useState<number | null>(null);
   const [seen, setSeen] = useState<Set<string>>(() => new Set());
   const sheetRef = useRef<HTMLDivElement>(null);
@@ -168,7 +190,7 @@ export function CaseDossier({ assignment, documents, questions, solved, justSolv
         <div id="dossier-sheet" ref={sheetRef} className="dossier__sheet" aria-live="polite">
           {doc ? (
             <>
-              <DocumentSheet key={doc.letter} doc={doc} index={active!} total={documents.length} />
+              <DocumentSheet key={doc.letter} doc={doc} index={active!} total={documents.length} cs={{ claims, refuted }} />
               <nav className="dossier__nav mono" aria-label="Unterlagen blättern">
                 <button type="button" onClick={() => open(active! - 1)} disabled={active === 0}>
                   ‹ Dokument {active! > 0 ? documents[active! - 1].letter : ''}

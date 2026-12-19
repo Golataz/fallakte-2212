@@ -2,7 +2,7 @@ import { normalize } from '../lib/hash';
 import { HNW01 } from './hnw01';
 import { HNW02, HNW02_SEQUENCE } from './hnw02';
 import { HNW03, HNW03_ROUTE } from './hnw03';
-import { K1BW01, K1_STAGE_TIME } from './k1bw01';
+import { K1BW01, K1_CLAIMS } from './k1bw01';
 
 /**
  * Lösungsprüfung. Bewusst asynchron, damit sie später ohne Umbau der
@@ -49,19 +49,16 @@ export const verifySequence: SequenceVerifier = async (puzzleId, ids) => {
 /** Kanonische Schreibweise des Lösungsworts (wird als Ergebnis gespeichert). */
 export const canonicalSolution = (puzzleId: string) => SOLUTIONS[puzzleId]?.toUpperCase();
 
-/** Uhrzeit vereinheitlichen: „20.32“, „2032“, „20:32 Uhr“ → „20:32“. */
-const normalizeTime = (s: string) => {
-  const t = normalize(s).replace(/uhr/g, '').replace(/\s+/g, '').replace(/[.,h]/g, ':');
-  const m = /^(\d{1,2}):?(\d{2})$/.exec(t);
-  return m ? `${m[1].padStart(2, '0')}:${m[2]}` : t;
+export type ConfrontationResult = 'refuted' | 'confirmed' | 'none';
+
+/** Widerspruchsprüfung: Widerlegt Unterlage `letter` die Angabe `claimId`? */
+export const verifyConfrontation = async (claimId: string, letter: string): Promise<ConfrontationResult> => {
+  const claim = K1_CLAIMS.find((c) => c.id === claimId);
+  if (!claim) return 'none';
+  if (claim.refutedBy === letter) return 'refuted';
+  if (claim.confirmedBy?.includes(letter)) return 'confirmed';
+  return 'none';
 };
 
-/** Lösungen von Vorstufen mit einer einzelnen Eingabe. */
-const STAGE_ANSWERS: Record<string, { answer: string; normalize: (s: string) => string }> = {
-  [K1BW01.id]: { answer: K1_STAGE_TIME, normalize: normalizeTime },
-};
-
-export const verifyStageAnswer: Verifier = async (puzzleId, input) => {
-  const stage = STAGE_ANSWERS[puzzleId];
-  return !!stage && stage.normalize(input) === stage.normalize(stage.answer);
-};
+/** Anzahl der falschen Angaben, die überführt werden müssen. */
+export const K1_FALSE_CLAIMS = K1_CLAIMS.filter((c) => c.refutedBy).map((c) => c.id);

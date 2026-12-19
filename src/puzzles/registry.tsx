@@ -3,15 +3,16 @@ import type { PuzzleDefinition } from './types';
 import { HNW01, HNW01_LOG } from './hnw01';
 import { HNW02, HNW02_SEQUENCE, HNW02_SERIES } from './hnw02';
 import { HNW03, HNW03_MAP, HNW03_ROUTE } from './hnw03';
-import { K1BW01, K1_ASSIGNMENT, K1_DOCUMENTS, K1_QUESTIONS, K1_STAGE } from './k1bw01';
-import { verifySequence, verifyStageAnswer } from './verify';
+import { K1BW01, K1_ASSIGNMENT, K1_CLAIMS, K1_CONTRADICTIONS, K1_DOCUMENTS, K1_QUESTIONS } from './k1bw01';
+import { K1_FALSE_CLAIMS, verifyConfrontation, verifySequence } from './verify';
+import { usePuzzleProgress } from '../state/ProgressContext';
 import { TransmissionLog } from '../components/evidence/TransmissionLog';
 import { PhotoRecord } from '../components/evidence/PhotoRecord';
 import { PhotoSequencer } from '../components/evidence/PhotoSequencer';
 import { RouteRecord } from '../components/evidence/RouteRecord';
 import { RoutePlanner } from '../components/evidence/RoutePlanner';
 import { CaseDossier } from '../components/evidence/CaseDossier';
-import { AnswerStage } from '../components/evidence/AnswerStage';
+import { ContradictionBoard } from '../components/evidence/ContradictionBoard';
 
 export interface DocumentProps {
   solved: boolean;
@@ -32,6 +33,21 @@ export interface PuzzleEntry {
   /** Das Beweisdokument, das über Hinweisen und Eingabe angezeigt wird. */
   Document: ComponentType<DocumentProps>;
   PreStage?: ComponentType<PreStageProps>;
+}
+
+/** Akte zu Kapitel I: zeigt im Bericht 041 an, welche Angaben bereits widerlegt sind. */
+function K1Dossier(props: DocumentProps) {
+  const { arrangement } = usePuzzleProgress(K1BW01.id, K1BW01.hints.length);
+  return (
+    <CaseDossier
+      assignment={K1_ASSIGNMENT}
+      documents={K1_DOCUMENTS}
+      questions={K1_QUESTIONS}
+      claims={K1_CLAIMS}
+      refuted={props.solved ? K1_FALSE_CLAIMS : arrangement ?? []}
+      {...props}
+    />
+  );
 }
 
 /** Alle spielbaren Rätsel. Neues Rätsel: Inhalt anlegen und hier eintragen. */
@@ -66,15 +82,18 @@ export const PUZZLES: Record<string, PuzzleEntry> = {
   },
   [K1BW01.id]: {
     definition: K1BW01,
-    Document: (props) => (
-      <CaseDossier assignment={K1_ASSIGNMENT} documents={K1_DOCUMENTS} questions={K1_QUESTIONS} {...props} />
-    ),
-    PreStage: ({ completed, onComplete }) => (
-      <AnswerStage
-        stage={K1_STAGE}
+    Document: K1Dossier,
+    PreStage: ({ completed, arrangement, onArrange, onComplete }) => (
+      <ContradictionBoard
+        text={K1_CONTRADICTIONS}
+        claims={K1_CLAIMS}
+        documents={K1_DOCUMENTS.filter((d) => d.letter !== 'A')}
+        required={K1_FALSE_CLAIMS}
+        refuted={arrangement ?? []}
         completed={completed}
+        onRefute={onArrange}
         onComplete={onComplete}
-        verify={(input) => verifyStageAnswer(K1BW01.id, input)}
+        verify={verifyConfrontation}
       />
     ),
   },
