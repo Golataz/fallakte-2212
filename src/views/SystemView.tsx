@@ -2,11 +2,14 @@ import { useEffect, useState } from 'react';
 import { Panel } from '../components/Panel';
 import { CASE, CHAPTERS } from '../data/case';
 import { ACCESS_ID } from '../puzzles/final';
+import { CHAPTER1, CHAPTER1_EVIDENCE } from '../data/chapter1';
+import { useOpenLeads } from '../state/leads';
 import { useProgressState } from '../state/ProgressContext';
 import './SystemView.css';
 
 interface Props {
   onLeave: () => void;
+  onOpenChapter: () => void;
 }
 
 const BOOT = [
@@ -22,12 +25,19 @@ const formatDate = (iso: string) => iso.split('-').reverse().join('.');
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
+/** Startsequenz nur beim ersten Betreten pro Sitzung (nicht bei Rückkehr aus einem Kapitel). */
+let bootShown = false;
+const skipBoot = () => bootShown || reducedMotion();
+
 /** Das eigentliche Untersuchungssystem – erreichbar nach wiederhergestelltem Zugang. */
-export function SystemView({ onLeave }: Props) {
-  const granted = !!useProgressState().puzzles[ACCESS_ID]?.solvedAt;
-  const [lines, setLines] = useState(() => (reducedMotion() ? BOOT.length : 0));
+export function SystemView({ onLeave, onOpenChapter }: Props) {
+  const { puzzles } = useProgressState();
+  const granted = !!puzzles[ACCESS_ID]?.solvedAt;
+  const leads = useOpenLeads();
+  const chapter1Done = CHAPTER1_EVIDENCE.every((s) => !!puzzles[s.puzzleId ?? s.id]?.solvedAt);
+  const [lines, setLines] = useState(() => (skipBoot() ? BOOT.length : 0));
   const ready = lines >= BOOT.length;
-  const [showContent, setShowContent] = useState(() => reducedMotion());
+  const [showContent, setShowContent] = useState(() => skipBoot());
 
   // Ohne wiederhergestellten Zugang zurück zur Zugangskontrolle.
   useEffect(() => {
@@ -37,6 +47,7 @@ export function SystemView({ onLeave }: Props) {
   // Startsequenz: Zeile für Zeile, danach der Inhalt.
   useEffect(() => {
     if (ready) {
+      bootShown = true;
       const t = window.setTimeout(() => setShowContent(true), 450);
       return () => window.clearTimeout(t);
     }
@@ -86,20 +97,56 @@ export function SystemView({ onLeave }: Props) {
           <section className="system__chapters" aria-labelledby="sys-chapters">
             <h4 id="sys-chapters" className="system__head mono">Ermittlungsabschnitte</h4>
             <ol className="system__list">
-              {CHAPTERS.map((c, i) => (
-                <li key={c.id} className="system__chapter">
-                  <span className="system__chapter-nr mono">{ROMAN[i]}</span>
-                  <span className="system__chapter-label">{c.label}</span>
-                  <span className="system__chapter-date mono">{formatDate(c.date)}</span>
-                  <span className="system__chapter-state mono">Freigabe folgt</span>
-                </li>
-              ))}
+              {CHAPTERS.map((c, i) => {
+                const row = (
+                  <>
+                    <span className="system__chapter-nr mono">{ROMAN[i]}</span>
+                    <span className="system__chapter-label">
+                      {c.label}
+                      {c.id === CHAPTER1.id && <span className="system__chapter-sub">{CHAPTER1.title}</span>}
+                    </span>
+                    <span className="system__chapter-date mono">{formatDate(c.date)}</span>
+                  </>
+                );
+                if (c.id === CHAPTER1.id) {
+                  return (
+                    <li key={c.id}>
+                      <button type="button" className="system__chapter system__chapter--open" onClick={onOpenChapter}>
+                        {row}
+                        <span className={`system__chapter-state mono${chapter1Done ? ' system__chapter-state--ok' : ' system__chapter-state--open'}`}>
+                          {chapter1Done ? 'Abgeschlossen' : 'Freigegeben →'}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                }
+                return (
+                  <li key={c.id} className="system__chapter system__chapter--locked">
+                    {row}
+                    <span className="system__chapter-state mono">Gesperrt</span>
+                  </li>
+                );
+              })}
             </ol>
           </section>
 
+          {leads.length > 0 && (
+            <section className="system__leads" aria-labelledby="sys-leads">
+              <h4 id="sys-leads" className="system__head mono">Offene Spuren</h4>
+              <ul>
+                {leads.map((l) => (
+                  <li key={l.id}>
+                    <span className="system__lead-code mono">{l.code}</span>
+                    <span>{l.label} – {l.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <p className="system__pending mono">
             <span className="system__cursor" aria-hidden />
-            Ermittlungsmodule werden zu gegebener Zeit freigeschaltet
+            Weitere Ermittlungsabschnitte werden zu gegebener Zeit freigeschaltet
           </p>
 
           <div className="system__footer">

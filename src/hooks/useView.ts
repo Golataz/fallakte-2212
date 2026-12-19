@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 
 /** Alle Ansichten des Portals. Neue Ansichten hier ergänzen. */
-export type ViewId = 'login' | 'recovery' | 'system';
+export type ViewId = 'login' | 'recovery' | 'system' | 'kapitel-1';
 
-const VIEWS: ViewId[] = ['login', 'recovery', 'system'];
+const VIEWS: ViewId[] = ['login', 'recovery', 'system', 'kapitel-1'];
 
 function readHash(): ViewId {
   const h = window.location.hash.replace(/^#\/?/, '') as ViewId;

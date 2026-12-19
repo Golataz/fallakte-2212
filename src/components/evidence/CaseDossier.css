@@ -1,0 +1,392 @@
+/* Ermittlungsakte (Kapitel I) */
+.dossier { position: relative; display: flex; flex-direction: column; gap: var(--s-5); }
+
+.dossier__head {
+  position: relative;
+  padding: var(--s-4) var(--s-5) var(--s-5);
+  border: 1px solid var(--c-line-strong);
+  border-left: 3px solid var(--c-brass);
+  background: rgba(196,165,109,0.04);
+}
+.dossier__label {
+  display: block;
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--c-brass);
+}
+.dossier__title {
+  margin: var(--s-2) 0 var(--s-2);
+  font-family: var(--f-display);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--c-text);
+}
+.dossier__task { font-size: 16px; line-height: 1.55; color: var(--c-text-soft); max-width: 62ch; }
+.dossier__stamp {
+  position: absolute;
+  top: var(--s-4); right: var(--s-4);
+  padding: 4px 10px;
+  border: 2px solid var(--c-ok);
+  color: var(--c-ok);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  transform: rotate(-4deg);
+  opacity: 0.85;
+}
+.dossier__stamp--new { animation: stampIn 600ms var(--ease) both; }
+@keyframes stampIn {
+  from { opacity: 0; transform: rotate(-4deg) scale(1.6); }
+  to   { opacity: 0.85; transform: rotate(-4deg) scale(1); }
+}
+
+/* Register der Unterlagen */
+.dossier__files { display: flex; flex-direction: column; }
+.dossier__files-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: 0 2px var(--s-2);
+  font-size: 10px;
+  color: var(--c-muted);
+}
+.dossier__tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.dossier__tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 112px;
+  padding: var(--s-3) var(--s-3) var(--s-3);
+  border: 1px solid rgba(42,35,24,0.6);
+  border-bottom: 0;
+  background:
+    var(--noise-paper),
+    linear-gradient(180deg, #d3bb88, #c2a771);
+  background-blend-mode: multiply, normal;
+  color: var(--c-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  clip-path: polygon(0 8px, 8px 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  transform: translateY(6px);
+  filter: brightness(0.78) saturate(0.85);
+  transition: transform 220ms var(--ease), filter 220ms var(--ease);
+}
+.dossier__tab:hover { transform: translateY(2px); filter: brightness(0.9); }
+.dossier__tab:focus-visible { outline: 2px solid var(--c-brass-bright); outline-offset: 2px; }
+.dossier__tab--active { transform: none; filter: none; z-index: 1; }
+.dossier__tab-letter {
+  font-family: var(--f-display);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+.dossier__tab-text { display: flex; flex-direction: column; gap: 2px; }
+.dossier__tab-kind { font-size: 13.5px; line-height: 1.25; font-weight: 500; }
+.dossier__tab-ref { font-size: 9.5px; color: var(--c-ink-soft); }
+.dossier__tab-mark {
+  position: absolute;
+  top: 8px; right: 10px;
+  font-size: 12px;
+  color: #3f6a35;
+}
+
+.dossier__sheet {
+  position: relative;
+  padding: var(--s-6) var(--s-5) var(--s-4);
+  border: 1px solid rgba(42,35,24,0.6);
+  background: linear-gradient(180deg, #c2a771, #b39762);
+  scroll-margin-top: var(--s-5);
+}
+.dossier__empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-6) var(--s-4);
+  text-align: center;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--c-ink);
+}
+.dossier__empty .mono { font-style: normal; font-size: 10.5px; color: var(--c-ink-soft); }
+
+.dossier__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+  font-size: 10.5px;
+  color: var(--c-ink);
+}
+.dossier__nav button {
+  padding: 6px 10px;
+  border: 1px solid rgba(42,35,24,0.5);
+  background: rgba(255,248,228,0.35);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--c-ink);
+  cursor: pointer;
+}
+.dossier__nav button:hover:not(:disabled) { background: rgba(255,248,228,0.6); }
+.dossier__nav button:disabled { opacity: 0.35; cursor: default; }
+
+/* Leitfragen */
+.dossier__questions {
+  padding: var(--s-4) var(--s-5);
+  border: 1px solid var(--c-line);
+  background: rgba(10,13,18,0.5);
+}
+.dossier__questions ol {
+  margin: var(--s-3) 0 0;
+  padding-left: 1.4em;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--c-text);
+}
+.dossier__questions li + li { margin-top: var(--s-2); }
+.dossier__questions li::marker { font-family: var(--f-mono); font-size: 12px; color: var(--c-brass); }
+
+/* ---------- Einzelnes Aktenblatt ---------- */
+.cdoc {
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: var(--s-6) var(--s-6) var(--s-5) calc(var(--s-6) + 18px);
+  color: var(--c-ink);
+  background:
+    var(--noise-paper),
+    radial-gradient(ellipse at 0% 0%, rgba(255,250,235,0.5), transparent 50%),
+    radial-gradient(ellipse at 100% 100%, rgba(120,90,45,0.28), transparent 55%),
+    var(--c-paper);
+  background-blend-mode: multiply, normal, normal, normal;
+  box-shadow: 0 18px 30px -16px rgba(0,0,0,0.75);
+  animation: txIn 380ms var(--ease) both;
+}
+/* Lochung */
+.cdoc::before {
+  content: '';
+  position: absolute;
+  left: 14px; top: 50%;
+  width: 11px; height: 120px;
+  transform: translateY(-50%);
+  background:
+    radial-gradient(circle at 50% 8px, #9a8158 0 5px, transparent 5.5px),
+    radial-gradient(circle at 50% calc(100% - 8px), #9a8158 0 5px, transparent 5.5px);
+  opacity: 0.75;
+}
+
+.cdoc__letterhead {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding-bottom: var(--s-3);
+  border-bottom: 2px solid var(--c-ink);
+}
+.cdoc__emblem { width: 36px; height: 36px; flex-shrink: 0; color: var(--c-stamp); }
+.cdoc__issuer { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.cdoc__issuer-name {
+  font-family: var(--f-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cdoc__issuer-sub { font-size: 10.5px; color: var(--c-ink-soft); }
+.cdoc__class {
+  padding: 3px 8px;
+  border: 1px solid var(--c-stamp);
+  font-size: 9.5px;
+  color: var(--c-stamp);
+  white-space: nowrap;
+}
+
+.cdoc__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px var(--s-4);
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(42,35,24,0.35);
+  font-size: 9.5px;
+  color: var(--c-ink-soft);
+}
+
+.cdoc__title {
+  margin: var(--s-4) 0 var(--s-3);
+  font-family: var(--f-display);
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.cdoc__body { display: flex; flex-direction: column; gap: var(--s-4); font-size: 16px; line-height: 1.55; }
+
+.cdoc__fields { display: grid; gap: 2px; margin: 0; }
+.cdoc__fields div { display: grid; grid-template-columns: minmax(110px, 34%) 1fr; gap: var(--s-3); padding: 3px 0; border-bottom: 1px dotted rgba(42,35,24,0.4); }
+.cdoc__fields dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-ink-soft); padding-top: 3px; }
+.cdoc__fields dd { margin: 0; font-weight: 500; }
+
+.cdoc__list { margin: 0; padding: 0; list-style: none; }
+.cdoc__list li { position: relative; padding-left: 1.3em; }
+.cdoc__list li + li { margin-top: var(--s-2); }
+.cdoc__list li::before { content: '–'; position: absolute; left: 0; color: var(--c-ink-soft); }
+
+.cdoc__para--em { font-weight: 600; border-top: 1px solid rgba(42,35,24,0.35); padding-top: var(--s-3); }
+
+.cdoc__quote {
+  margin: 0;
+  padding: var(--s-3) 0 var(--s-3) var(--s-4);
+  border-left: 2px solid rgba(42,35,24,0.5);
+  font-family: var(--f-display);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.cdoc__quote p + p { margin-top: var(--s-3); }
+
+.cdoc__note {
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid rgba(42,35,24,0.45);
+  background: rgba(255,248,228,0.35);
+}
+.cdoc__note-label {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-stamp);
+}
+.cdoc__note p { font-style: italic; }
+
+.cdoc__table-wrap { overflow-x: auto; }
+.cdoc__table { width: 100%; border-collapse: collapse; font-family: var(--f-mono); font-size: 13px; }
+.cdoc__table th {
+  padding: 6px 10px 6px 0;
+  border-bottom: 1.5px solid var(--c-ink);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--c-ink-soft);
+}
+.cdoc__table td { padding: 7px 10px 7px 0; border-bottom: 1px dashed rgba(42,35,24,0.35); vertical-align: top; }
+.cdoc__table td:first-child { white-space: nowrap; font-weight: 600; }
+
+.cdoc__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+  padding-top: var(--s-2);
+  border-top: 1px solid rgba(42,35,24,0.35);
+  font-size: 9.5px;
+  color: var(--c-ink-soft);
+}
+
+.cdoc__stamp {
+  position: absolute;
+  right: var(--s-6);
+  bottom: calc(var(--s-6) + 34px);
+  padding: 5px 12px;
+  border: 2.5px solid var(--c-stamp);
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  color: var(--c-stamp);
+  transform: rotate(-7deg);
+  opacity: 0.62;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Systemausdruck (Endlospapier mit Führungslöchern) */
+.cdoc--printout {
+  padding-left: calc(var(--s-6) + 14px);
+  padding-right: calc(var(--s-6) + 14px);
+  background:
+    var(--noise-paper),
+    radial-gradient(circle, rgba(70,58,38,0.55) 0 3.5px, transparent 4px) left 9px top 0 / 14px 22px repeat-y,
+    radial-gradient(circle, rgba(70,58,38,0.55) 0 3.5px, transparent 4px) right 9px top 0 / 14px 22px repeat-y,
+    repeating-linear-gradient(180deg, rgba(120,140,100,0.12) 0 22px, transparent 22px 44px),
+    #ece3cb;
+  background-blend-mode: multiply, normal, normal, normal, normal;
+}
+.cdoc--printout::before { display: none; }
+.cdoc--printout .cdoc__issuer-name { font-family: var(--f-mono); font-size: 14px; letter-spacing: 0.2em; }
+.cdoc--printout .cdoc__title { font-family: var(--f-mono); font-size: 18px; letter-spacing: 0.12em; text-transform: uppercase; }
+.cdoc--printout .cdoc__letterhead { border-bottom-style: double; border-bottom-width: 3px; }
+
+/* Gebrauchsspuren */
+.cdoc[data-doc='A'] {
+  background-image:
+    linear-gradient(180deg, transparent 49.6%, rgba(90,70,40,0.16) 50%, rgba(255,250,235,0.25) 50.4%, transparent 51%),
+    var(--noise-paper),
+    radial-gradient(ellipse at 0% 0%, rgba(255,250,235,0.5), transparent 50%),
+    radial-gradient(ellipse at 100% 100%, rgba(120,90,45,0.28), transparent 55%);
+  background-blend-mode: normal, multiply, normal, normal;
+}
+.cdoc[data-doc='B']::after {
+  content: '';
+  position: absolute;
+  right: 12%; top: 22%;
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 5px rgba(120,80,35,0.14), inset 0 0 0 9px rgba(120,80,35,0.05);
+  transform: rotate(18deg) scaleX(1.05);
+  pointer-events: none;
+}
+.cdoc[data-doc='D']::after {
+  content: '';
+  position: absolute;
+  left: 46px; top: -14px;
+  width: 16px; height: 54px;
+  border: 2.5px solid #8b8f94;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 3px transparent;
+  background: linear-gradient(90deg, transparent 4px, #8b8f94 4px 6.5px, transparent 6.5px) center / 100% 70% no-repeat;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .dossier__tabs {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 2px;
+  }
+  .dossier__tab { flex: 0 0 150px; min-height: 100px; scroll-snap-align: start; }
+}
+@media (max-width: 560px) {
+  .dossier__head { padding: var(--s-3) var(--s-4) var(--s-4); }
+  .dossier__title { font-size: 25px; padding-right: 90px; }
+  .dossier__sheet { padding: var(--s-4) var(--s-2) var(--s-3); margin-inline: calc(var(--s-2) * -1); }
+  .cdoc { padding: var(--s-5) var(--s-4) var(--s-4) calc(var(--s-4) + 12px); }
+  .cdoc::before { left: 7px; width: 9px; }
+  .cdoc--printout { padding-left: calc(var(--s-4) + 10px); padding-right: calc(var(--s-4) + 10px); }
+  .cdoc__title { font-size: 23px; }
+  .cdoc__body { font-size: 15px; }
+  .cdoc__fields div { grid-template-columns: 1fr; gap: 0; }
+  .cdoc__class { display: none; }
+  .cdoc__table { font-size: 12px; }
+  .cdoc__table td { padding-right: 8px; }
+  .cdoc__quote { font-size: 18px; }
+  .cdoc__stamp { right: var(--s-4); font-size: 11px; }
+  .dossier__questions { padding: var(--s-3) var(--s-4); }
+  .dossier__nav { font-size: 9.5px; }
+}

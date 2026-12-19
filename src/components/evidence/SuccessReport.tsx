@@ -25,7 +25,7 @@ export function SuccessReport({ success, result, animate }: Props) {
         {success.resultLabel && result && (
           <div className="success__result">
             <span className="success__result-label mono">{success.resultLabel}</span>
-            <span className="success__result-value mono">{result}</span>
+            <span className={`success__result-value mono${result.length > 10 ? ' success__result-value--long' : ''}`}>{result}</span>
             <span className="success__result-note mono">Im Ermittlungsdatensatz gespeichert</span>
           </div>
         )}
