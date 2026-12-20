@@ -277,7 +277,7 @@ export const K1BW01: PuzzleDefinition = {
       'Die Gegenprüfung belegt: Der offizielle Vorfallsbericht 041 wurde nachträglich verfälscht.',
       'Das angebliche Beweisfoto entstand wegen der nachgehenden Kamerauhr tatsächlich um 20:32 Uhr – nach der Alarmmeldung und nachdem Quinn das Geschenkarchiv um 20:27 Uhr bereits verlassen hatte.',
       'Die Angabe über das Verlassen des Archivs wurde ersetzt, die Zeugenaussage ohne jede Quelle eingefügt.',
-      'Die letzte durch das automatische Zugangssystem dokumentierte Bewegung von Quinn fand im Geschenkarchiv statt.',
+      'Die letzte durch das automatische Zugangssystem dokumentierte Bewegung von Quinn fand beim Verlassen des Geschenkarchivs um 20:27 Uhr statt. Wo sie sich danach aufhielt, ist nicht belegt.',
       'Alle Änderungen erfolgten unter der Kennung W-17 – acht Minuten, nachdem die Kamera ihre Zeitabweichung an die Leitstelle gemeldet hatte.',
       'Wer verbirgt sich hinter dieser Kennung? Und warum wurde der Bericht verändert?',
       'Die Ermittlungen werden fortgesetzt.',

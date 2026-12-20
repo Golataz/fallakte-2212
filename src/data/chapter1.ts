@@ -20,11 +20,12 @@ export const CHAPTER1 = {
     status: 'Vermisst',
     rows: [
       ['Art', 'Känguru (Squishmallow)'],
-      ['Fell', 'Hellrosa bis cremefarben, weißer Bauch'],
-      ['Merkmale', 'Lange, aufrechte Ohren · schwarze Augen · kleines rosa Schnäuzchen'],
+      ['Fell', 'Pfirsich- bis hellrosa, weißer flauschiger Bauch'],
+      ['Merkmale', 'Lange, aufrechte Ohren mit weißer Innenseite · schwarze Knopfaugen · rundes weißes Maul mit rosa Nase'],
       ['Funktion', 'Helferin des Weihnachtsmanns'],
     ] as [string, string][],
     confidential: 'Funktion streng vertraulich',
+    portrait: 'Abb. 1 · Zeichnung nach Lichtbild',
   },
 };
 

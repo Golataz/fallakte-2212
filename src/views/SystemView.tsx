@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Panel } from '../components/Panel';
 import { CASE, CHAPTERS } from '../data/case';
+import { isPreview, isReleased } from '../lib/release';
 import { ACCESS_ID } from '../puzzles/final';
 import { CHAPTER1, CHAPTER1_EVIDENCE } from '../data/chapter1';
 import { useOpenLeads } from '../state/leads';
@@ -108,7 +109,7 @@ export function SystemView({ onLeave, onOpenChapter }: Props) {
                     <span className="system__chapter-date mono">{formatDate(c.date)}</span>
                   </>
                 );
-                if (c.id === CHAPTER1.id) {
+                if (c.id === CHAPTER1.id && isReleased(c.date)) {
                   return (
                     <li key={c.id}>
                       <button type="button" className="system__chapter system__chapter--open" onClick={onOpenChapter}>
@@ -148,6 +149,9 @@ export function SystemView({ onLeave, onOpenChapter }: Props) {
             <span className="system__cursor" aria-hidden />
             Weitere Ermittlungsabschnitte werden zu gegebener Zeit freigeschaltet
           </p>
+          {isPreview() && (
+            <p className="system__preview mono">Vorschaumodus aktiv · Datumssperren aufgehoben</p>
+          )}
 
           <div className="system__footer">
             <button type="button" className="link" onClick={onLeave}>Sitzung beenden</button>

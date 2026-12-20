@@ -168,3 +168,6 @@ button.system__chapter:focus-visible { outline: 2px solid var(--c-brass); outlin
   color: var(--c-text-soft);
 }
 .system__lead-code { font-weight: 600; letter-spacing: 0.12em; color: #e3a08d; }
+
+/* Test-Hilfe: sichtbar nur mit ?vorschau */
+.system__preview { margin: calc(var(--s-3) * -1) 0 0; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-alert); }

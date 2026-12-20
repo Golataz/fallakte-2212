@@ -12,8 +12,10 @@ import './styles/base.css';
 
 import App from './App';
 import { consumeResetParam } from './state/ProgressContext';
+import { consumePreviewParam } from './lib/release';
 
 consumeResetParam();
+consumePreviewParam();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

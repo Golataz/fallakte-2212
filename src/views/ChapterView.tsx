@@ -5,6 +5,8 @@ import { EvidenceViewer } from '../components/evidence/EvidenceViewer';
 import { CHAPTERS, type EvidenceSlot, type EvidenceStatus } from '../data/case';
 import { CASE_TITLE, CHAPTER1, CHAPTER1_EVIDENCE } from '../data/chapter1';
 import { ACCESS_ID } from '../puzzles/final';
+import { isReleased } from '../lib/release';
+import { QuinnSketch } from '../components/QuinnSketch';
 import { PUZZLES } from '../puzzles/registry';
 import { useProgressState } from '../state/ProgressContext';
 import { useOpenLeads } from '../state/leads';
@@ -25,12 +27,16 @@ export function ChapterView({ onBack, onDenied }: Props) {
   const leads = useOpenLeads();
   const [openId, setOpenId] = useState<string | null>(null);
 
+  const chapterMeta = CHAPTERS.find((c) => c.id === CHAPTER1.id)!;
+  // Vor dem Freigabedatum zurück zur Übersicht.
+  const released = isReleased(chapterMeta.date);
+
   useEffect(() => {
     if (!granted) onDenied();
-  }, [granted, onDenied]);
-  if (!granted) return null;
+    else if (!released) onBack();
+  }, [granted, released, onDenied, onBack]);
+  if (!granted || !released) return null;
 
-  const chapterMeta = CHAPTERS.find((c) => c.id === CHAPTER1.id)!;
   const statusOf = (slot: EvidenceSlot): EvidenceStatus =>
     puzzles[slot.puzzleId ?? slot.id]?.solvedAt ? 'solved' : 'available';
   const solvedCount = CHAPTER1_EVIDENCE.filter((s) => statusOf(s) === 'solved').length;
@@ -83,7 +89,13 @@ export function ChapterView({ onBack, onDenied }: Props) {
               <span>{CHAPTER1.profile.label}</span>
               <span className="chapter__profile-status">{CHAPTER1.profile.status}</span>
             </div>
-            <p className="chapter__profile-name">{CHAPTER1.profile.name}</p>
+            <div className="chapter__profile-id">
+              <p className="chapter__profile-name">{CHAPTER1.profile.name}</p>
+              <figure className="chapter__portrait">
+                <QuinnSketch className="chapter__portrait-img" title="Zeichnung von Quinn" />
+                <figcaption className="mono">{CHAPTER1.profile.portrait}</figcaption>
+              </figure>
+            </div>
             <dl className="chapter__profile-rows">
               {CHAPTER1.profile.rows.map(([k, v]) => (
                 <div key={k}><dt className="mono">{k}</dt><dd>{v}</dd></div>
