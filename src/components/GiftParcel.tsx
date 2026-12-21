@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { usePuzzleProgress } from '../state/ProgressContext';
+import { Confetti } from './Confetti';
 import { QuinnSketch } from './QuinnSketch';
 import './GiftParcel.css';
 
@@ -104,6 +105,7 @@ function GiftDialog({ gift, opened, onOpened, onClose }: {
           <button type="button" className="gift__later mono" onClick={onClose}>Später öffnen</button>
         </div>
       )}
+      {phase === 'open' && <Confetti className="gift__confetti" />}
     </div>,
     document.body,
   );

@@ -5,6 +5,10 @@ interface Props {
   title?: string;
 }
 
+/** Körperkontur: oval mit breiter, niedriger Stirn. */
+const BODY =
+  'M120 88 C166 88 194 122 202 174 C209 237 180 279 120 279 C60 279 31 237 38 174 C46 122 74 88 120 88 Z';
+
 /**
  * Gezeichnetes Bild von Quinn (nach Fotovorlage von Annas Squishmallow):
  * pfirsichrosa Känguru, eiförmiger Körper, aufrechte Ohren mit weißer
@@ -16,7 +20,7 @@ export function QuinnSketch({ className, title = 'Zeichnung von Quinn' }: Props)
   const id = (s: string) => `${s}-${uid}`;
 
   return (
-    <svg className={className} viewBox="0 0 240 300" role="img" aria-label={title}>
+    <svg className={className} viewBox="0 22 240 274" role="img" aria-label={title}>
       <defs>
         {/* leicht unruhige Linien wie von Hand gezeichnet */}
         <filter id={id('hand')} x="-5%" y="-5%" width="110%" height="110%">
@@ -44,7 +48,7 @@ export function QuinnSketch({ className, title = 'Zeichnung von Quinn' }: Props)
           <stop offset="1" stopColor="#e39d80" />
         </linearGradient>
         <clipPath id={id('clip')}>
-          <path d="M120 60 C171 60 199 110 203 170 C207 236 179 279 120 279 C61 279 33 236 37 170 C41 110 69 60 120 60 Z" />
+          <path d={BODY} />
         </clipPath>
       </defs>
 
@@ -52,17 +56,19 @@ export function QuinnSketch({ className, title = 'Zeichnung von Quinn' }: Props)
       <ellipse cx="122" cy="284" rx="78" ry="7" fill="#2a2318" opacity="0.14" />
 
       {/* Ohren (hinter dem Körper) */}
+      <g transform="translate(0 24)">
       <g filter={`url(#${id('hand')})`} stroke="#5b3a2e" strokeWidth="2.2" strokeLinejoin="round">
         <path d="M80 84 C68 58 68 24 84 10 C100 16 110 48 106 80 Z" fill={`url(#${id('ear')})`} />
         <path d="M86 72 C78 52 78 30 86 20 C96 26 101 48 100 70 Z" fill="#fbf4ec" strokeWidth="1.2" stroke="#b98a76" />
         <path d="M160 84 C172 58 172 24 156 10 C140 16 130 48 134 80 Z" fill={`url(#${id('ear')})`} />
         <path d="M154 72 C162 52 162 30 154 20 C144 26 139 48 140 70 Z" fill="#fbf4ec" strokeWidth="1.2" stroke="#b98a76" />
       </g>
+      </g>
 
       {/* Körper */}
       <g filter={`url(#${id('hand')})`}>
         <path
-          d="M120 60 C171 60 199 110 203 170 C207 236 179 279 120 279 C61 279 33 236 37 170 C41 110 69 60 120 60 Z"
+          d={BODY}
           fill={`url(#${id('body')})`}
           stroke="#5b3a2e"
           strokeWidth="2.6"
@@ -81,7 +87,7 @@ export function QuinnSketch({ className, title = 'Zeichnung von Quinn' }: Props)
 
       {/* Kolorierungskörnung */}
       <path
-        d="M120 60 C171 60 199 110 203 170 C207 236 179 279 120 279 C61 279 33 236 37 170 C41 110 69 60 120 60 Z"
+        d={BODY}
         fill="#c98468"
         opacity="0.18"
         filter={`url(#${id('wash')})`}
@@ -103,7 +109,7 @@ export function QuinnSketch({ className, title = 'Zeichnung von Quinn' }: Props)
       </g>
 
       <path
-        d="M120 60 C171 60 199 110 203 170 C207 236 179 279 120 279 C61 279 33 236 37 170 C41 110 69 60 120 60 Z"
+        d={BODY}
         fill="none" stroke="#5b3a2e" strokeWidth="2.6" filter={`url(#${id('hand')})`}
       />
 

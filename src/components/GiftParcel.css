@@ -86,3 +86,5 @@
 .gift__close { padding: 10px 16px; border: 1px solid var(--c-ink); background: none; font-size: 11px; color: var(--c-ink); cursor: pointer; }
 .gift__close:hover { background: rgba(42,35,24,0.08); }
 .gift__close:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; }
+
+.gift__confetti { position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; pointer-events: none; }
