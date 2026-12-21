@@ -4,7 +4,7 @@ import { HNW01, HNW01_LOG } from './hnw01';
 import { HNW02, HNW02_SEQUENCE, HNW02_SERIES } from './hnw02';
 import { HNW03, HNW03_MAP, HNW03_ROUTE } from './hnw03';
 import { K1BW01, K1_ASSIGNMENT, K1_CLAIMS, K1_CONTRADICTIONS, K1_DOCUMENTS, K1_QUESTIONS } from './k1bw01';
-import { K1_FALSE_CLAIMS, verifyConfrontation, verifySequence } from './verify';
+import { K1_FALSE_CLAIMS, verifyArgument, verifySequence } from './verify';
 import { usePuzzleProgress } from '../state/ProgressContext';
 import { TransmissionLog } from '../components/evidence/TransmissionLog';
 import { PhotoRecord } from '../components/evidence/PhotoRecord';
@@ -37,14 +37,14 @@ export interface PuzzleEntry {
 
 /** Akte zu Kapitel I: zeigt im Bericht 041 an, welche Angaben bereits widerlegt sind. */
 function K1Dossier(props: DocumentProps) {
-  const { arrangement } = usePuzzleProgress(K1BW01.id, K1BW01.hints.length);
+  const { stage } = usePuzzleProgress(K1BW01.id, K1BW01.hints.length);
   return (
     <CaseDossier
       assignment={K1_ASSIGNMENT}
       documents={K1_DOCUMENTS}
       questions={K1_QUESTIONS}
       claims={K1_CLAIMS}
-      refuted={props.solved ? K1_FALSE_CLAIMS : arrangement ?? []}
+      refuted={props.solved || stage >= 1 ? K1_FALSE_CLAIMS : []}
       {...props}
     />
   );
@@ -88,12 +88,11 @@ export const PUZZLES: Record<string, PuzzleEntry> = {
         text={K1_CONTRADICTIONS}
         claims={K1_CLAIMS}
         documents={K1_DOCUMENTS.filter((d) => d.letter !== 'A')}
-        required={K1_FALSE_CLAIMS}
-        refuted={arrangement ?? []}
+        draft={arrangement ?? []}
         completed={completed}
-        onRefute={onArrange}
+        onDraft={onArrange}
         onComplete={onComplete}
-        verify={verifyConfrontation}
+        verify={verifyArgument}
       />
     ),
   },

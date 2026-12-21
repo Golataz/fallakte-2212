@@ -26,16 +26,25 @@ const SEQUENCES: Record<string, string[]> = {
   [HNW03.id]: HNW03_ROUTE,
 };
 
-/** Rätsel, bei denen auch Leerzeichen innerhalb der Eingabe keine Rolle spielen. */
-const IGNORE_INNER_SPACES = new Set([K1BW01.id]);
+/** Eigene Vereinheitlichung der Eingabe für einzelne Rätsel. */
+const NORMALIZERS: Record<string, (s: string) => string> = {
+  // Minutenangabe: „5“, „05“, „5 Min.“, „5 Minuten“, „fünf“ → „5“
+  [K1BW01.id]: (s) => {
+    const t = normalize(s).replace(/\s+/g, '').replace(/minuten|minute|min\.?/g, '').replace(/^f(ü|ue)nf$/, '5');
+    return /^\d+$/.test(t) ? String(Number(t)) : t;
+  },
+};
+
+/** Ergebnis, das nach dem Lösen gespeichert und angezeigt wird, wenn es nicht die Eingabe selbst ist. */
+const RESULTS: Record<string, string> = {
+  [K1BW01.id]: 'GESCHENKARCHIV',
+};
 
 export const verifyLocally: Verifier = async (puzzleId, input) => {
   const solution = SOLUTIONS[puzzleId];
   if (solution === undefined) return false;
-  if (IGNORE_INNER_SPACES.has(puzzleId)) {
-    const compact = (s: string) => normalize(s).replace(/\s+/g, '');
-    return compact(input) === compact(solution);
-  }
+  const custom = NORMALIZERS[puzzleId];
+  if (custom) return custom(input) === custom(solution);
   return normalize(input) === normalize(solution);
 };
 
@@ -47,18 +56,25 @@ export const verifySequence: SequenceVerifier = async (puzzleId, ids) => {
 };
 
 /** Kanonische Schreibweise des Lösungsworts (wird als Ergebnis gespeichert). */
-export const canonicalSolution = (puzzleId: string) => SOLUTIONS[puzzleId]?.toUpperCase();
+export const canonicalSolution = (puzzleId: string) => RESULTS[puzzleId] ?? SOLUTIONS[puzzleId]?.toUpperCase();
 
-export type ConfrontationResult = 'refuted' | 'confirmed' | 'none';
+/** Eine beanstandete Angabe mit den zugeordneten Unterlagen. */
+export interface Objection { claimId: string; letters: string[] }
 
-/** Widerspruchsprüfung: Widerlegt Unterlage `letter` die Angabe `claimId`? */
-export const verifyConfrontation = async (claimId: string, letter: string): Promise<ConfrontationResult> => {
-  const claim = K1_CLAIMS.find((c) => c.id === claimId);
-  if (!claim) return 'none';
-  if (claim.refutedBy === letter) return 'refuted';
-  if (claim.confirmedBy?.includes(letter)) return 'confirmed';
-  return 'none';
+export interface ArgumentResult { correct: number; total: number; wrong: number; solved: boolean }
+
+/** Beweisführung: Wie viele Falschangaben sind schlüssig belegt, wie viele Beanstandungen nicht haltbar? */
+export const verifyArgument = async (objections: Objection[]): Promise<ArgumentResult> => {
+  const total = K1_FALSE_CLAIMS.length;
+  let correct = 0;
+  for (const o of objections) {
+    const claim = K1_CLAIMS.find((c) => c.id === o.claimId);
+    const key = [...o.letters].sort().join('+');
+    if (claim?.proof?.some((p) => [...p].sort().join('+') === key)) correct += 1;
+  }
+  const wrong = objections.length - correct;
+  return { correct, total, wrong, solved: correct === total && wrong === 0 };
 };
 
-/** Anzahl der falschen Angaben, die überführt werden müssen. */
-export const K1_FALSE_CLAIMS = K1_CLAIMS.filter((c) => c.refutedBy).map((c) => c.id);
+/** Ids der falschen Angaben. */
+export const K1_FALSE_CLAIMS = K1_CLAIMS.filter((c) => c.proof).map((c) => c.id);

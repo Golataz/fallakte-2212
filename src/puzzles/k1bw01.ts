@@ -3,10 +3,13 @@ import type { PuzzleDefinition } from './types';
 /* ------------------------------------------------------------------ *
  * Kapitel I · Beweismittel 01 · Die letzte Aufzeichnung
  *
- * Stufe 1 (Widerspruchsprüfung): Der offizielle Bericht 041 enthält
- * sieben Angaben. Vier davon sind falsch und werden jeweils durch genau
- * eine andere Unterlage widerlegt. Die übrigen drei sind wahr.
- * Stufe 2: letzter belegter Aufenthaltsort → GESCHENKARCHIV.
+ * Stufe 1 (Beweisführung): Bericht 041 enthält acht Angaben, fünf davon
+ * sind falsch. Jede falsche Angabe muss mit der richtigen Unterlage – bei
+ * zwei Angaben mit zwei Unterlagen zusammen – widerlegt werden. Geprüft
+ * wird die gesamte Beweisführung auf einmal; die Rückmeldung nennt nur
+ * Anzahlen, nicht welche Angaben stimmen.
+ * Stufe 2: Abstand zwischen Quinns letzter Erfassung (20:27) und der
+ * tatsächlichen Aufnahmezeit des Fotos (20:24 + 8 = 20:32) → 5 Minuten.
  * ------------------------------------------------------------------ */
 
 /** Inhaltsbausteine eines Dokuments. */
@@ -42,56 +45,66 @@ export interface Claim {
   /** Satznummer im Bericht (auf sie verweist der Änderungsverlauf). */
   no: number;
   text: string;
-  /** Unterlage, die die Angabe widerlegt (nur bei falschen Angaben). */
-  refutedBy?: string;
-  /** Unterlagen, die die Angabe ausdrücklich bestätigen. */
-  confirmedBy?: string[];
-  /** Erkenntnis, die nach erfolgreicher Gegenüberstellung angezeigt wird. */
+  /**
+   * Nur bei falschen Angaben: Kombinationen von Unterlagen, die die Angabe
+   * schlüssig widerlegen (die erste ist die Hauptlösung).
+   */
+  proof?: string[][];
+  /** Erkenntnis, die nach erfolgreicher Beweisführung angezeigt wird. */
   finding?: string;
 }
 
 /**
- * Lösung der Widerspruchsprüfung im Klartext. Privates Spiel: Die Prüfung
- * läuft im Browser und ist nicht manipulationssicher.
+ * Lösung der Beweisführung im Klartext. Privates Spiel: Die Prüfung läuft
+ * im Browser und ist nicht manipulationssicher.
  */
 export const K1_CLAIMS: Claim[] = [
   {
-    id: 'zugang', no: 1, confirmedBy: ['C'],
-    text: 'Quinn betrat das Geschenkarchiv um 20:22 Uhr mit ihrem persönlichen Zugangscode.',
+    id: 'zugang', no: 1,
+    text: 'Quinn betrat das Geschenkarchiv um 20:22 Uhr.',
   },
   {
-    id: 'foto', no: 2, refutedBy: 'D',
-    text: 'Eine Aufnahme der Archivkamera G-04 zeigt Quinn um 20:24 Uhr im Geschenkarchiv.',
+    id: 'foto', no: 2, proof: [['C', 'D']],
+    text: 'Die Archivkamera hat Quinn im Geschenkarchiv aufgenommen.',
     finding:
-      'Die Kamera G-04 geht acht Minuten nach. Das Foto entstand tatsächlich um 20:32 Uhr – nach der Alarmmeldung. Es belegt nicht, dass Quinn zu diesem Zeitpunkt im Archiv war.',
+      'Die Kamera geht acht Minuten nach: Das Foto mit dem Zeitstempel 20:24 Uhr entstand tatsächlich um 20:32 Uhr. Quinn hatte das Archiv bereits um 20:27 Uhr verlassen und nicht wieder betreten – sie kann nicht auf dem Foto sein.',
   },
   {
-    id: 'umschlag', no: 3, confirmedBy: ['B'],
+    id: 'umschlag', no: 3,
     text: 'Quinn trug einen goldenen Umschlag bei sich.',
   },
   {
-    id: 'verbleib', no: 4, refutedBy: 'C',
-    text: 'Laut Zugangssystem hat Quinn das Geschenkarchiv danach nicht mehr verlassen.',
+    id: 'verbleib', no: 4, proof: [['C'], ['C', 'E']],
+    text: 'Nach Betreten des Archivs hat Quinn keinen Bereich mehr verlassen.',
     finding:
-      'Das Zugangsprotokoll verzeichnet um 20:27 Uhr einen Ausgang mit Quinns Code Q-01 am Geschenkarchiv – drei Minuten vor der Alarmmeldung.',
+      'Das Zugangsprotokoll verzeichnet um 20:27 Uhr einen Ausgang mit Quinns Code Q-01 am Geschenkarchiv.',
   },
   {
-    id: 'zeuge', no: 5, refutedBy: 'B',
-    text: 'Ein Zeuge hat Quinn zuletzt vor dem Geschenkarchiv gesehen.',
+    id: 'zeuge', no: 5, proof: [['B'], ['B', 'C'], ['B', 'E']],
+    text: 'Kurz vor halb neun wurde Quinn im Nordflur gesehen, auf dem Weg zum Geschenkarchiv.',
     finding:
-      'Zeuge 02 sah Quinn um 20:18 Uhr im Nordflur auf dem Weg zur Sternenwerkstatt – und danach nicht mehr. Das Geschenkarchiv erwähnt er mit keinem Wort.',
+      'Die Glocke läutet um 20:20 Uhr – kurz nachdem der Zeuge Quinn sah. Die Beobachtung fand also gegen 20:18 Uhr statt, nicht kurz vor halb neun. Und Quinn war auf dem Weg zur Sternenwerkstatt, nicht zum Geschenkarchiv.',
   },
   {
-    id: 'alarm', no: 6, confirmedBy: ['C'],
-    text: 'Um 20:30 Uhr wurde am Haupteingang Alarm ausgelöst.',
+    id: 'alarm', no: 6,
+    text: 'Der Alarm wurde um 20:30 Uhr am Haupteingang ausgelöst.',
   },
   {
-    id: 'unveraendert', no: 7, refutedBy: 'E',
-    text: 'Der Bericht wurde um 20:36 Uhr abgeschlossen und seitdem nicht mehr verändert.',
+    id: 'unveraendert', no: 7, proof: [['E']],
+    text: 'Die vorliegende Fassung entspricht dem Bericht, wie ihn die Leitstelle verfasst hat.',
     finding:
-      'Der Änderungsverlauf zeigt vier spätere Eingriffe zwischen 20:42 und 20:45 Uhr – alle unter der Kennung W-17.',
+      'Nach dem ersten Entwurf der Leitstelle wurde der Bericht mehrfach verändert – jedes Mal unter der Kennung W-17.',
+  },
+  {
+    id: 'unwissen', no: 8, proof: [['D', 'E']],
+    text: 'Bei Fertigstellung des Berichts lagen der Leitstelle keine Hinweise auf technische Unregelmäßigkeiten vor.',
+    finding:
+      'Die Kamera meldete ihre Zeitabweichung um 20:34 Uhr an die Leitstelle. Der Bericht wurde erst danach verfasst und um 20:45 Uhr abgeschlossen. Die Abweichung war bekannt.',
   },
 ];
+
+/** Darstellung der Hauptlösung, z. B. „Dok. C + D“. */
+export const proofLabel = (c: Claim) => (c.proof ? `Dok. ${c.proof[0].join(' + ')}` : '');
 
 export const K1_DOCUMENTS: CaseDocument[] = [
   {
@@ -125,8 +138,8 @@ export const K1_DOCUMENTS: CaseDocument[] = [
       {
         type: 'quote',
         lines: [
-          'Ich war an diesem Abend im Nordflur. Um 20:18 Uhr habe ich Quinn gesehen. Sie hatte einen goldenen Umschlag bei sich und ging zügig in Richtung Sternenwerkstatt.',
-          'Bei der Uhrzeit bin ich mir sicher, weil kurz darauf die große Weihnachtsglocke geläutet hat. Die läutet jeden Abend um 20:20 Uhr.',
+          'Ich war an diesem Abend im Nordflur, als Quinn an mir vorbeikam. Sie hatte einen goldenen Umschlag bei sich und ging zügig in Richtung Sternenwerkstatt.',
+          'Auf die Uhr habe ich nicht gesehen. Aber kurz darauf, vielleicht zwei Minuten später, hat die große Weihnachtsglocke geläutet. Die läutet jeden Abend pünktlich um 20:20 Uhr.',
           'Später habe ich Quinn nicht mehr gesehen.',
         ],
       },
@@ -204,6 +217,8 @@ export const K1_DOCUMENTS: CaseDocument[] = [
           ['20:42', 'Satz 4 ersetzt · alte Quelle: Zugangsprotokoll', 'W-17'],
           ['20:43', 'Satz 2 ersetzt · neue Quelle: Kamera G-04', 'W-17'],
           ['20:44', 'Satz 5 eingefügt · Quelle: keine', 'W-17'],
+          ['20:44', 'Satz 8 eingefügt · Quelle: keine', 'W-17'],
+          ['20:45', 'Satz 6 · Zeitangabe vereinheitlicht', 'W-17'],
           ['20:45', 'Bericht als endgültig markiert', 'W-17'],
         ],
       },
@@ -218,34 +233,35 @@ export const K1_DOCUMENTS: CaseDocument[] = [
 
 /** Leitfragen der Auswertung (werden im Dossier angezeigt). */
 export const K1_QUESTIONS = [
-  'Welche Angaben in Bericht 041 halten einer Überprüfung nicht stand?',
-  'Laufen alle Uhren, die in den Unterlagen Zeiten liefern, gleich?',
-  'Wer hat den Bericht wann verändert – und welche Angaben betrifft das?',
-  'Wo ist Quinn zuletzt zweifelsfrei belegt?',
+  'Welche Angaben in Bericht 041 halten einer Überprüfung nicht stand – und womit genau lässt sich das belegen?',
+  'Wann war der Zeuge im Nordflur, obwohl er nicht auf die Uhr gesehen hat?',
+  'Wen oder was kann das Beweisfoto überhaupt zeigen?',
+  'Was war der Leitstelle bekannt, als der Bericht fertiggestellt wurde?',
 ];
 
 export const K1_ASSIGNMENT = {
   code: 'BW-01',
   title: 'Die letzte Aufzeichnung',
   task:
-    'Der offizielle Vorfallsbericht gilt als manipuliert. Überführen Sie jede falsche Angabe, indem Sie ihr die Unterlage gegenüberstellen, die sie widerlegt. Erst wenn der Bericht entkräftet ist, kann Quinns letzter Aufenthaltsort bestimmt werden.',
+    'Der offizielle Vorfallsbericht gilt als manipuliert. Beanstanden Sie jede falsche Angabe und belegen Sie den Widerspruch mit den passenden Unterlagen. Manche Widersprüche ergeben sich erst aus zwei Unterlagen zusammen. Reichen Sie Ihre Beweisführung erst ein, wenn sie vollständig ist.',
 };
 
-/** Texte der Widerspruchsprüfung. */
+/** Texte der Beweisführung. */
 export const K1_CONTRADICTIONS = {
-  label: 'Stufe 1 · Widerspruchsprüfung',
+  label: 'Stufe 1 · Beweisführung',
   instruction:
-    'Wählen Sie eine Angabe aus Bericht 041 und legen Sie die Unterlage vor, die ihr widerspricht. Nicht jede Angabe ist falsch.',
-  claimsLabel: 'Angabe aus Bericht 041',
-  evidenceLabel: 'Vorgelegte Unterlage',
-  submit: 'Gegenüberstellen',
-  confirmed: (letter: string) =>
-    `Kein Widerspruch. Dokument ${letter} bestätigt diese Angabe sogar.`,
-  noContradiction: (letter: string) =>
-    `Kein Widerspruch feststellbar. Dokument ${letter} widerlegt diese Angabe nicht.`,
+    'Beanstanden Sie die falschen Angaben aus Bericht 041 und ordnen Sie jeder bis zu zwei Unterlagen als Beleg zu. Geprüft wird die gesamte Beweisführung.',
+  object: 'Beanstanden',
+  withdraw: 'Zurückziehen',
+  evidenceLabel: 'Belegt durch (max. 2)',
+  submit: 'Beweisführung einreichen',
+  failureTitle: 'BEWEISFÜHRUNG NICHT SCHLÜSSIG.',
+  failure: (correct: number, total: number, wrong: number) =>
+    `Schlüssig belegt: ${correct} von ${total} Falschangaben. Nicht haltbare Beanstandungen: ${wrong}.`,
+  locked: (s: number) => `Erneute Prüfung in ${s} s möglich.`,
   doneTitle: 'Bericht 041 entkräftet',
   doneText:
-    'Vier Angaben des offiziellen Berichts sind nachweislich falsch. Stufe 2 ist freigeschaltet.',
+    'Alle fünf Falschangaben sind schlüssig widerlegt. Stufe 2 ist freigeschaltet.',
 };
 
 export const K1BW01: PuzzleDefinition = {
@@ -254,32 +270,33 @@ export const K1BW01: PuzzleDefinition = {
   title: 'Die letzte Aufzeichnung',
   instructionLabel: 'Stufe 2 · Abschließender Befund',
   instruction:
-    'Der Bericht ist widerlegt. Nennen Sie den Ort, der durch die automatischen Zugangsdaten als letzter Aufenthaltsort von Quinn belegt ist.',
+    'Wie viele Minuten nach Quinns letzter Erfassung durch das Zugangssystem entstand das angebliche Beweisfoto tatsächlich?',
   hints: [
-    'Nicht jede Angabe in Bericht 041 ist falsch. Vier lassen sich widerlegen – jede durch eine andere Unterlage.',
-    'Ein Zeitstempel ist nur so verlässlich wie die Uhr, die ihn setzt. Und im Zugangsprotokoll lohnt ein genauer Blick darauf, welcher Code zu wem gehört.',
-    'Die Satznummern im Änderungsverlauf verweisen auf die Angaben im Bericht. Was nachträglich ersetzt oder ohne Quelle eingefügt wurde, verdient besondere Aufmerksamkeit.',
+    'Fünf Angaben im Bericht sind falsch. Prüfen Sie jede Angabe gegen alle Unterlagen – zwei Widersprüche ergeben sich erst, wenn man zwei Unterlagen zusammen betrachtet.',
+    'Die Zeugenaussage nennt keine Uhrzeit, aber einen Anhaltspunkt. Und ein Zeitstempel ist nur so verlässlich wie die Uhr, die ihn setzt.',
+    'Was zeigt das Foto, wenn man seine tatsächliche Aufnahmezeit neben das Zugangsprotokoll legt? Und was wusste die Leitstelle schon, als der Bericht entstand? Vergleichen Sie dafür Kamera-Prüfbericht und Änderungsverlauf.',
   ],
   answer: {
-    label: 'Letzter belegter Aufenthaltsort',
-    placeholder: 'Ort eingeben ...',
+    label: 'Zeitabstand in Minuten',
+    placeholder: 'Minuten eingeben ...',
     submit: 'Auswerten',
   },
-  solution: 'GESCHENKARCHIV',
+  solution: '5',
   failure: {
     title: 'AUSWERTUNG NICHT SCHLÜSSIG.',
-    text: 'Die Angabe lässt sich mit den automatischen Zugangsdaten nicht belegen.',
+    text: 'Die Angabe passt nicht zu den korrigierten Zeiten.',
   },
   success: {
     title: 'Beweismittel ausgewertet',
     subtitle: 'BW-01 – Abgeschlossen',
     body: [
       'Die Gegenprüfung belegt: Der offizielle Vorfallsbericht 041 wurde nachträglich verfälscht.',
-      'Das angebliche Beweisfoto entstand wegen der nachgehenden Kamerauhr tatsächlich um 20:32 Uhr – nach der Alarmmeldung und nachdem Quinn das Geschenkarchiv um 20:27 Uhr bereits verlassen hatte.',
-      'Die Angabe über das Verlassen des Archivs wurde ersetzt, die Zeugenaussage ohne jede Quelle eingefügt.',
+      'Das angebliche Beweisfoto entstand wegen der nachgehenden Kamerauhr tatsächlich um 20:32 Uhr – fünf Minuten, nachdem Quinn das Geschenkarchiv verlassen hatte, und erst nach der Alarmmeldung. Quinn kann darauf nicht zu sehen sein.',
+      'Die Angabe über das Verlassen des Archivs wurde ersetzt, die Beobachtung des Zeugen umgedeutet und ohne Quelle eingefügt.',
+      'Die Zeitabweichung der Kamera war der Leitstelle bereits gemeldet, als der Bericht fertiggestellt wurde. Die Täuschung war kein Versehen.',
       'Die letzte durch das automatische Zugangssystem dokumentierte Bewegung von Quinn fand beim Verlassen des Geschenkarchivs um 20:27 Uhr statt. Wo sie sich danach aufhielt, ist nicht belegt.',
-      'Alle Änderungen erfolgten unter der Kennung W-17 – acht Minuten, nachdem die Kamera ihre Zeitabweichung an die Leitstelle gemeldet hatte.',
-      'Wer verbirgt sich hinter dieser Kennung? Und warum wurde der Bericht verändert?',
+      'Alle Änderungen erfolgten unter der Kennung W-17.',
+      'Wer verbirgt sich hinter dieser Kennung? Warum wurde der Bericht verändert? Und wen zeigt das Foto wirklich?',
       'Die Ermittlungen werden fortgesetzt.',
     ],
     resultLabel: 'Belegter letzter Aufenthaltsort',

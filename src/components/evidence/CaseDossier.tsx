@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { proofLabel } from '../../puzzles/k1bw01';
 import type { CaseDocument, Claim, DocBlock } from '../../puzzles/k1bw01';
 import { CASE } from '../../data/case';
 import './CaseDossier.css';
@@ -80,7 +81,7 @@ function Block({ block, cs }: { block: DocBlock; cs: ClaimState }) {
               <li key={id} className={off ? 'cdoc__claim--refuted' : undefined}>
                 <span className="cdoc__claim-no mono">{c.no}</span>
                 <span className="cdoc__claim-text">{c.text}</span>
-                {off && <span className="cdoc__claim-mark mono">Widerlegt · Dok. {c.refutedBy}</span>}
+                {off && <span className="cdoc__claim-mark mono">Widerlegt · {proofLabel(c)}</span>}
               </li>
             );
           })}
