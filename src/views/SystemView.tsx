@@ -3,7 +3,8 @@ import { Panel } from '../components/Panel';
 import { CASE, CHAPTERS } from '../data/case';
 import { isPreview, isReleased } from '../lib/release';
 import { ACCESS_ID } from '../puzzles/final';
-import { CHAPTER1, CHAPTER1_EVIDENCE } from '../data/chapter1';
+import { CHAPTER1, CHAPTER1_EVIDENCE, CHAPTER1_GIFT } from '../data/chapter1';
+import { GiftParcel } from '../components/GiftParcel';
 import { useOpenLeads } from '../state/leads';
 import { useProgressState } from '../state/ProgressContext';
 import './SystemView.css';
@@ -111,13 +112,14 @@ export function SystemView({ onLeave, onOpenChapter }: Props) {
                 );
                 if (c.id === CHAPTER1.id && isReleased(c.date)) {
                   return (
-                    <li key={c.id}>
+                    <li key={c.id} className="system__row">
                       <button type="button" className="system__chapter system__chapter--open" onClick={onOpenChapter}>
                         {row}
                         <span className={`system__chapter-state mono${chapter1Done ? ' system__chapter-state--ok' : ' system__chapter-state--open'}`}>
                           {chapter1Done ? 'Abgeschlossen' : 'Freigegeben →'}
                         </span>
                       </button>
+                      {chapter1Done && <GiftParcel gift={CHAPTER1_GIFT} />}
                     </li>
                   );
                 }

@@ -186,6 +186,19 @@
 .chapter__lead-text { font-size: 15px; line-height: 1.45; color: var(--c-text-soft); }
 .chapter__lead-text strong { color: var(--c-text); font-weight: 600; }
 .chapter__lead-src { font-size: 9.5px; color: var(--c-muted); }
+/* Hinweis auf das Päckchen in der Übersicht */
+.chapter__gift {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border: 1px solid var(--c-line-strong);
+  background: rgba(196,165,109,0.06);
+}
+.chapter__gift p { margin: 0; font-size: 17px; color: var(--c-brass-bright); }
+.chapter__gift .btn { width: auto; }
 .chapter__next { font-size: 10.5px; color: var(--c-faint); }
 
 @media (max-width: 720px) {

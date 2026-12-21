@@ -148,6 +148,10 @@ export function ChapterView({ onBack, onDenied }: Props) {
                 </ul>
               </div>
             )}
+            <div className="chapter__gift">
+              <p>Für Sie wurde ein Asservat hinterlegt.</p>
+              <button type="button" className="btn" onClick={onBack}>Zur Übersicht</button>
+            </div>
             {next && (
               <p className="chapter__next mono">
                 Nächster Abschnitt: Kapitel II · {formatDate(next.date)} · Gesperrt

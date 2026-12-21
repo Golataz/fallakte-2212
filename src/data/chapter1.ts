@@ -1,4 +1,5 @@
 import type { EvidenceSlot } from './case';
+import type { GiftContent } from '../components/GiftParcel';
 
 /** Titel des Weihnachtskrimis. */
 export const CASE_TITLE = 'Der Fall des entführten Weihnachts-Quinn';
@@ -27,6 +28,21 @@ export const CHAPTER1 = {
     confidential: 'Funktion streng vertraulich',
     portrait: 'Abb. 1 · Zeichnung nach Lichtbild',
   },
+};
+
+/**
+ * Nachricht zur persönlichen Geschenkübergabe nach Kapitel I.
+ * Der Code ist öffentlich einsehbar: hier nie verraten, was das Geschenk ist.
+ */
+export const CHAPTER1_GIFT: GiftContent = {
+  id: 'k1-geschenk',
+  code: 'Asservat 22/12-I',
+  release: 'Zur Übergabe freigegeben',
+  paragraphs: [
+    'Hervorragende Arbeit, Ermittlerin.',
+    'Fünf falsche Angaben, und keine ist dir entgangen. Quinn wäre stolz auf dich. Ich bin es sowieso.',
+    'Für deinen Einsatz wurde etwas hinterlegt. Die Übergabe erfolgt ausschließlich persönlich: Schau von der Akte auf und wende dich an deinen Kontaktmann.',
+  ],
 };
 
 /** Beweismittel von Kapitel I. */
