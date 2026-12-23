@@ -45,18 +45,21 @@ function Parcels({ col, row }: { col: number; row: number }) {
   );
 }
 
-/** Umrisse der Gestalt (Füllung und sichtbare Konturen nutzen dieselben Pfade). */
+/**
+ * Umrisse der Gestalt, von schräg hinten gesehen: Sie steht vor dem Regal,
+ * greift mit dem rechten Arm ins offene Fach, der linke Arm hängt locker.
+ * Füllung und sichtbare Konturen nutzen dieselben Pfade.
+ */
 const FIGURE = {
-  // Mantel: Schultern, leicht ausgestellter Saum
-  coat: 'M372 214 C380 204 394 198 412 198 C430 198 444 204 452 214 C462 236 464 280 466 322 C468 368 474 404 482 434 C458 442 366 442 342 434 C350 404 356 368 358 322 C360 280 362 236 372 214 Z',
-  // Beine mit Stiefeln
-  legs: 'M376 438 L380 466 C370 468 364 474 368 478 L404 478 C406 470 402 466 400 466 L402 438 Z M422 438 L424 466 C422 466 418 470 420 478 L456 478 C460 474 454 468 444 466 L448 438 Z',
-  // Rechter Arm nach oben ins Fach, mit Handschuh
-  armUp: 'M440 212 C452 196 460 178 466 160 C468 152 472 146 478 144 C486 142 490 150 486 158 C482 166 476 170 474 178 C468 198 462 216 454 232 Z',
-  // Linker Arm hängt, die Hand liegt über dem Ausweis
-  armDown: 'M374 218 C362 248 360 286 372 312 C378 324 384 330 390 334 L404 322 C394 304 388 282 390 248 Z',
-  // Schal, Gürtel, Knopfleiste
-  details: 'M384 206 C398 216 426 216 440 206 M398 214 L392 252 M362 322 C396 328 430 328 464 322 M412 222 L412 430 M420 240 h3 M420 280 h3 M420 372 h3 M420 404 h3',
+  jacket: 'M372 210 C384 202 398 200 412 200 C426 200 440 202 452 210 C461 216 465 228 465 244 L462 300 C461 320 460 336 458 350 L366 350 C364 336 363 320 362 300 L359 244 C359 228 363 216 372 210 Z',
+  trousers: 'M368 348 L456 348 L451 452 L423 452 L413 384 L403 452 L375 452 Z',
+  boots: 'M373 448 L405 448 L407 474 L365 474 C363 465 367 455 373 448 Z M421 448 L451 448 C457 455 461 465 459 474 L419 474 Z',
+  // Rechter Arm: Oberarm schräg nach oben, Unterarm ins Fach
+  armUp: 'M440 214 C448 198 455 185 461 174 C465 165 468 156 471 146 L493 150 C491 164 487 177 481 190 C475 204 469 219 464 236 Z',
+  // Linker Arm hängt locker an der Seite herab
+  armDown: 'M374 211 C362 218 355 236 353 258 L350 322 L366 324 L369 262 C370 244 373 230 380 220 Z',
+  // Kapuze im Nacken, Rückennaht, Bund, Hosenfalten
+  details: 'M390 206 C396 220 428 220 434 206 M412 220 L412 346 M366 338 C396 342 428 342 458 338 M390 362 L389 446 M436 362 L437 446',
 };
 
 /** Gezeichnete Kameraaufnahme aus dem Geschenkarchiv. */
@@ -113,37 +116,40 @@ function Scene({ vis, found }: { vis: Record<string, number>; found: string[] })
         <text x="501" y="126" textAnchor="middle" className="pa-svg-mono" fontSize="7.2" fill="#2a2a22">WUNSCHLISTEN · GOLD</text>
       </g>
 
-      {/* Gestalt im Mittelgang: Mantel, Schal, kurze runde Ohren, ein Arm im offenen Fach */}
+      {/* Gestalt im Mittelgang, von schräg hinten: kurze runde Ohren, ein Arm im offenen Fach */}
       <g fill="#1b1f1c">
-        <path d={FIGURE.coat} />
-        <path d={FIGURE.legs} />
-        <circle cx="388" cy="143" r="12.5" />
-        <circle cx="436" cy="143" r="12.5" />
-        <ellipse cx="412" cy="172" rx="31" ry="29" />
-        <path d={FIGURE.armUp} />
+        <path d={FIGURE.trousers} />
+        <path d={FIGURE.boots} />
         <path d={FIGURE.armDown} />
+        <path d={FIGURE.jacket} />
+        <circle cx="387" cy="144" r="12" />
+        <circle cx="437" cy="144" r="12" />
+        <ellipse cx="412" cy="172" rx="30" ry="29" />
+        <path d={FIGURE.armUp} />
+        <ellipse cx="482" cy="142" rx="10" ry="11" />
       </g>
       <g opacity={shown('gestalt')} fill="none" stroke="#b9c3ba" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
-        <path d={FIGURE.coat} />
-        <path d={FIGURE.legs} />
-        <circle cx="388" cy="143" r="12.5" />
-        <circle cx="436" cy="143" r="12.5" />
-        <circle cx="388" cy="143" r="6" opacity="0.5" />
-        <circle cx="436" cy="143" r="6" opacity="0.5" />
-        <ellipse cx="412" cy="172" rx="31" ry="29" />
-        <path d={FIGURE.armUp} />
+        <path d={FIGURE.trousers} />
+        <path d={FIGURE.boots} />
         <path d={FIGURE.armDown} />
-        <path d={FIGURE.details} opacity="0.7" />
+        <path d={FIGURE.jacket} />
+        <circle cx="387" cy="144" r="12" />
+        <circle cx="437" cy="144" r="12" />
+        <ellipse cx="412" cy="172" rx="30" ry="29" />
+        <path d={FIGURE.armUp} />
+        <ellipse cx="482" cy="142" rx="10" ry="11" />
+        <path d={FIGURE.details} opacity="0.6" />
       </g>
 
-      {/* Dienstausweis am Gürtel: vorne vom Ärmel verdeckt */}
-      <rect x="392" y="318" width="48" height="26" rx="2" fill="#7e877f" />
+      {/* Dienstausweis an der Hüfte: vorne von der herabhängenden Hand verdeckt */}
+      <rect x="358" y="322" width="48" height="26" rx="2" fill="#7e877f" />
       <g opacity={shown('ausweis')}>
-        <rect x="392" y="318" width="48" height="26" rx="2" fill="#dfe6df" />
-        <text x="397" y="336" className="pa-svg-mono" fontSize="14" fontWeight="700" fill="#141815">7138</text>
+        <rect x="358" y="322" width="48" height="26" rx="2" fill="#dfe6df" />
+        <text x="363" y="340" className="pa-svg-mono" fontSize="14" fontWeight="700" fill="#141815">7138</text>
       </g>
-      <ellipse cx="403" cy="331" rx="13" ry="16" fill="#1b1f1c" />
-      <ellipse cx="418" cy="331" rx="26" ry="16" fill="#fff" opacity={glint * 0.85} filter="blur(2px)" />
+      <ellipse cx="366" cy="333" rx="14" ry="15" fill="#1b1f1c" />
+      <ellipse cx="366" cy="333" rx="14" ry="15" fill="none" stroke="#b9c3ba" strokeWidth="1.5" opacity={shown('gestalt')} />
+      <ellipse cx="384" cy="335" rx="26" ry="16" fill="#fff" opacity={glint * 0.85} filter="blur(2px)" />
 
       {/* Vitrine mit Spiegelung */}
       <rect x="608" y="238" width="176" height="256" fill="#4f5650" stroke="#2f3530" strokeWidth="4" />

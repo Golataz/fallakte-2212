@@ -38,11 +38,11 @@ export const K2_PHOTO_DETAILS: PhotoDetail[] = [
   {
     id: 'ausweis',
     label: 'Dienstausweis',
-    area: { x: 378, y: 306, w: 82, h: 52 },
-    mark: { x: 462, y: 312 },
+    area: { x: 344, y: 312, w: 70, h: 46 },
+    mark: { x: 426, y: 322 },
     visibility: (s) => clamp((s.contrast - 60) / 20) * clamp((45 - s.exposure) / 15) * noise(s, 0.25),
     finding:
-      'Am Gürtel der Gestalt hängt ein Dienstausweis. Lesbar sind nur die beiden hinteren Ziffern, der vordere Teil wird vom Ärmel verdeckt.',
+      'An der Hüfte der Gestalt ist ein Dienstausweis befestigt. Lesbar sind nur die beiden hinteren Ziffern, den vorderen Teil verdeckt die herabhängende Hand.',
   },
   {
     id: 'spiegelung',
@@ -66,7 +66,7 @@ export const K2_PHOTO_DETAILS: PhotoDetail[] = [
   {
     id: 'gestalt',
     label: 'Gestalt im Mittelgang',
-    area: { x: 352, y: 96, w: 140, h: 380 },
+    area: { x: 340, y: 110, w: 156, h: 368 },
     mark: { x: 352, y: 150 },
     // Die Umrisse treten bei viel Licht oder bei starkem Kontrast hervor.
     visibility: (s) => clamp(Math.max((s.exposure - 50) / 20, ((s.contrast - 55) / 20) * ((s.exposure - 5) / 15))),
