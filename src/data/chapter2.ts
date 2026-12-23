@@ -36,6 +36,7 @@ export const CHAPTER2_GIFT: GiftContent = {
   id: 'k2-geschenk',
   code: 'Asservat 24/12-II',
   release: 'Zur Übergabe freigegeben',
+  celebration: 'snow',
   paragraphs: [
     'Frohe Weihnachten, Ermittlerin.',
     'Ein Ausweis im Spiegel und eine Nachricht, verschlüsselt mit dem Schlüssel des Fälschers selbst: Du hast beides geknackt. Für die Leute hinter W-17 wird es langsam eng.',

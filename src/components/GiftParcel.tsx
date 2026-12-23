@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { usePuzzleProgress } from '../state/ProgressContext';
 import { Confetti } from './Confetti';
+import { Snowfall } from './Snowfall';
 import { QuinnSketch } from './QuinnSketch';
 import './GiftParcel.css';
 
@@ -11,6 +12,8 @@ export interface GiftContent {
   code: string;
   release: string;
   paragraphs: string[];
+  /** Effekt beim Öffnen: Konfetti (Standard) oder Schneefall mit goldenen Sternen. */
+  celebration?: 'confetti' | 'snow';
 }
 
 /** Versiegeltes Päckchen als Zeichnung (mit Kordel und Siegel). */
@@ -105,7 +108,9 @@ function GiftDialog({ gift, opened, onOpened, onClose }: {
           <button type="button" className="gift__later mono" onClick={onClose}>Später öffnen</button>
         </div>
       )}
-      {phase === 'open' && <Confetti className="gift__confetti" />}
+      {phase === 'open' && (gift.celebration === 'snow'
+        ? <Snowfall className="gift__confetti" />
+        : <Confetti className="gift__confetti" />)}
     </div>,
     document.body,
   );

@@ -45,6 +45,20 @@ function Parcels({ col, row }: { col: number; row: number }) {
   );
 }
 
+/** Umrisse der Gestalt (Füllung und sichtbare Konturen nutzen dieselben Pfade). */
+const FIGURE = {
+  // Mantel: Schultern, leicht ausgestellter Saum
+  coat: 'M372 214 C380 204 394 198 412 198 C430 198 444 204 452 214 C462 236 464 280 466 322 C468 368 474 404 482 434 C458 442 366 442 342 434 C350 404 356 368 358 322 C360 280 362 236 372 214 Z',
+  // Beine mit Stiefeln
+  legs: 'M376 438 L380 466 C370 468 364 474 368 478 L404 478 C406 470 402 466 400 466 L402 438 Z M422 438 L424 466 C422 466 418 470 420 478 L456 478 C460 474 454 468 444 466 L448 438 Z',
+  // Rechter Arm nach oben ins Fach, mit Handschuh
+  armUp: 'M440 212 C452 196 460 178 466 160 C468 152 472 146 478 144 C486 142 490 150 486 158 C482 166 476 170 474 178 C468 198 462 216 454 232 Z',
+  // Linker Arm hängt, die Hand liegt über dem Ausweis
+  armDown: 'M374 218 C362 248 360 286 372 312 C378 324 384 330 390 334 L404 322 C394 304 388 282 390 248 Z',
+  // Schal, Gürtel, Knopfleiste
+  details: 'M384 206 C398 216 426 216 440 206 M398 214 L392 252 M362 322 C396 328 430 328 464 322 M412 222 L412 430 M420 240 h3 M420 280 h3 M420 372 h3 M420 404 h3',
+};
+
 /** Gezeichnete Kameraaufnahme aus dem Geschenkarchiv. */
 function Scene({ vis, found }: { vis: Record<string, number>; found: string[] }) {
   // Ein glänzender Ausweis überstrahlt bei hoher Belichtung.
@@ -95,25 +109,31 @@ function Scene({ vis, found }: { vis: Record<string, number>; found: string[] })
       <circle cx="592" cy="150" r="3" fill="#8a928a" />
       <g opacity={shown('fach')}>
         <rect x="455" y="114" width="92" height="66" fill="none" stroke="#aeb8af" strokeWidth="1.5" strokeDasharray="4 3" />
-        <rect x="458" y="166" width="86" height="12" fill="#c9c2a6" />
-        <text x="501" y="175" textAnchor="middle" className="pa-svg-mono" fontSize="7.6" fill="#2a2a22">WUNSCHLISTEN · GOLD</text>
+        <rect x="451" y="117" width="100" height="12" fill="#c9c2a6" />
+        <text x="501" y="126" textAnchor="middle" className="pa-svg-mono" fontSize="7.2" fill="#2a2a22">WUNSCHLISTEN · GOLD</text>
       </g>
 
-      {/* Gestalt im Mittelgang */}
-      <g>
-        <path d="M376 216 C352 270 356 390 372 470 L452 470 C468 390 472 270 448 216 Z" fill="#1b1f1c" />
-        <circle cx="388" cy="134" r="13" fill="#1b1f1c" />
-        <circle cx="436" cy="134" r="13" fill="#1b1f1c" />
-        <ellipse cx="412" cy="168" rx="36" ry="34" fill="#1b1f1c" />
-        <path d="M444 222 C462 200 470 178 474 150" stroke="#1b1f1c" strokeWidth="17" strokeLinecap="round" fill="none" />
-        <path d="M380 222 C372 262 382 300 398 326" stroke="#1b1f1c" strokeWidth="17" strokeLinecap="round" fill="none" />
+      {/* Gestalt im Mittelgang: Mantel, Schal, kurze runde Ohren, ein Arm im offenen Fach */}
+      <g fill="#1b1f1c">
+        <path d={FIGURE.coat} />
+        <path d={FIGURE.legs} />
+        <circle cx="388" cy="143" r="12.5" />
+        <circle cx="436" cy="143" r="12.5" />
+        <ellipse cx="412" cy="172" rx="31" ry="29" />
+        <path d={FIGURE.armUp} />
+        <path d={FIGURE.armDown} />
       </g>
-      <g opacity={shown('gestalt')} fill="none" stroke="#b9c3ba" strokeWidth="1.6">
-        <path d="M376 216 C352 270 356 390 372 470 L452 470 C468 390 472 270 448 216" />
-        <circle cx="388" cy="134" r="13" />
-        <circle cx="436" cy="134" r="13" />
-        <ellipse cx="412" cy="168" rx="36" ry="34" />
-        <path d="M444 222 C462 200 470 178 474 150" />
+      <g opacity={shown('gestalt')} fill="none" stroke="#b9c3ba" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
+        <path d={FIGURE.coat} />
+        <path d={FIGURE.legs} />
+        <circle cx="388" cy="143" r="12.5" />
+        <circle cx="436" cy="143" r="12.5" />
+        <circle cx="388" cy="143" r="6" opacity="0.5" />
+        <circle cx="436" cy="143" r="6" opacity="0.5" />
+        <ellipse cx="412" cy="172" rx="31" ry="29" />
+        <path d={FIGURE.armUp} />
+        <path d={FIGURE.armDown} />
+        <path d={FIGURE.details} opacity="0.7" />
       </g>
 
       {/* Dienstausweis am Gürtel: vorne vom Ärmel verdeckt */}
