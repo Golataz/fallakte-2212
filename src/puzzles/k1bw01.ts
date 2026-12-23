@@ -20,6 +20,8 @@ export type DocBlock =
   | { type: 'quote'; lines: string[] }
   | { type: 'table'; head: string[]; rows: string[][] }
   | { type: 'note'; label: string; text: string }
+  /** Systemausdruck in Festbreitenschrift, z. B. ein verschlüsselter Text. */
+  | { type: 'code'; lines: string[] }
   /** Nummerierte Angaben, die in der Widerspruchsprüfung angefochten werden können. */
   | { type: 'claims'; ids: string[] };
 

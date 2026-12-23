@@ -3,7 +3,8 @@ import { Panel } from '../components/Panel';
 import { CASE, CHAPTERS } from '../data/case';
 import { isPreview, isReleased } from '../lib/release';
 import { ACCESS_ID } from '../puzzles/final';
-import { CHAPTER1, CHAPTER1_EVIDENCE, CHAPTER1_GIFT } from '../data/chapter1';
+import { CHAPTER_CONTENTS } from '../data/chapters';
+import type { ViewId } from '../hooks/useView';
 import { GiftParcel } from '../components/GiftParcel';
 import { useOpenLeads } from '../state/leads';
 import { useProgressState } from '../state/ProgressContext';
@@ -11,7 +12,7 @@ import './SystemView.css';
 
 interface Props {
   onLeave: () => void;
-  onOpenChapter: () => void;
+  onOpenChapter: (view: ViewId) => void;
 }
 
 const BOOT = [
@@ -36,7 +37,6 @@ export function SystemView({ onLeave, onOpenChapter }: Props) {
   const { puzzles } = useProgressState();
   const granted = !!puzzles[ACCESS_ID]?.solvedAt;
   const leads = useOpenLeads();
-  const chapter1Done = CHAPTER1_EVIDENCE.every((s) => !!puzzles[s.puzzleId ?? s.id]?.solvedAt);
   const [lines, setLines] = useState(() => (skipBoot() ? BOOT.length : 0));
   const ready = lines >= BOOT.length;
   const [showContent, setShowContent] = useState(() => skipBoot());
@@ -100,26 +100,28 @@ export function SystemView({ onLeave, onOpenChapter }: Props) {
             <h4 id="sys-chapters" className="system__head mono">Ermittlungsabschnitte</h4>
             <ol className="system__list">
               {CHAPTERS.map((c, i) => {
+                const content = CHAPTER_CONTENTS.find((x) => x.id === c.id);
+                const done = !!content?.evidence.every((s) => !!puzzles[s.puzzleId ?? s.id]?.solvedAt);
                 const row = (
                   <>
                     <span className="system__chapter-nr mono">{ROMAN[i]}</span>
                     <span className="system__chapter-label">
                       {c.label}
-                      {c.id === CHAPTER1.id && <span className="system__chapter-sub">{CHAPTER1.title}</span>}
+                      {content && isReleased(c.date) && <span className="system__chapter-sub">{content.title}</span>}
                     </span>
                     <span className="system__chapter-date mono">{formatDate(c.date)}</span>
                   </>
                 );
-                if (c.id === CHAPTER1.id && isReleased(c.date)) {
+                if (content && isReleased(c.date)) {
                   return (
                     <li key={c.id} className="system__row">
-                      <button type="button" className="system__chapter system__chapter--open" onClick={onOpenChapter}>
+                      <button type="button" className="system__chapter system__chapter--open" onClick={() => onOpenChapter(content.view)}>
                         {row}
-                        <span className={`system__chapter-state mono${chapter1Done ? ' system__chapter-state--ok' : ' system__chapter-state--open'}`}>
-                          {chapter1Done ? 'Abgeschlossen' : 'Freigegeben →'}
+                        <span className={`system__chapter-state mono${done ? ' system__chapter-state--ok' : ' system__chapter-state--open'}`}>
+                          {done ? 'Abgeschlossen' : 'Freigegeben →'}
                         </span>
                       </button>
-                      {chapter1Done && <GiftParcel gift={CHAPTER1_GIFT} />}
+                      {done && <GiftParcel gift={content.gift} />}
                     </li>
                   );
                 }

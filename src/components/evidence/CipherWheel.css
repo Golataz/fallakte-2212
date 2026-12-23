@@ -1,0 +1,56 @@
+.cw { display: flex; flex-direction: column; gap: var(--s-4); }
+.cw__label { font-size: 10.5px; color: var(--c-brass); }
+.cw__instruction { margin: 0; font-size: 16px; line-height: 1.55; color: var(--c-text); }
+
+.cw__wheels { display: flex; justify-content: center; gap: var(--s-3); padding: var(--s-4); border: 1px solid var(--c-line); background: rgba(10,13,18,0.5); }
+.cw__wheel { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.cw__step {
+  width: 48px; height: 32px;
+  font-size: 11px;
+  color: var(--c-brass);
+  background: none;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: color 200ms var(--ease), border-color 200ms var(--ease);
+}
+.cw__step:hover:not(:disabled) { color: var(--c-brass-bright); border-color: var(--c-brass); }
+.cw__step:disabled { opacity: 0.3; cursor: default; }
+.cw__digit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 48px;
+  padding: 2px 0;
+  border: 1px solid var(--c-brass-dim);
+  background: linear-gradient(#0b0e12, #1c222b 50%, #0b0e12);
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.8);
+}
+.cw__digit-now { font-size: 26px; line-height: 1.2; color: var(--c-brass-bright); }
+.cw__digit-ghost { font-size: 11px; line-height: 1.2; color: var(--c-faint); }
+
+.cw__output { position: relative; padding: var(--s-4); background: var(--c-paper); color: var(--c-ink); border: 1px solid var(--c-paper-dark); overflow: hidden; }
+.cw__output-label { display: block; margin-bottom: var(--s-2); font-size: 10px; color: var(--c-ink-soft); }
+.cw__text { margin: 0; font-size: 13px; line-height: 1.75; letter-spacing: 0.08em; white-space: pre-wrap; word-break: break-word; }
+.cw__stamp {
+  position: absolute;
+  right: 14px; bottom: 12px;
+  padding: 4px 10px;
+  border: 2px solid var(--c-stamp);
+  color: var(--c-stamp);
+  font-size: 11px;
+  font-weight: 700;
+  transform: rotate(-6deg);
+  opacity: 0.85;
+}
+
+.cw__actions { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); }
+.cw__fail { margin: 0; padding: var(--s-2) var(--s-3); border-left: 2px solid var(--c-alert); background: var(--c-alert-bg); color: var(--c-text); font-size: 15px; }
+.cw__fail strong { display: block; font-size: 10.5px; color: var(--c-alert); }
+
+@media (max-width: 560px) {
+  .cw__wheels { gap: 6px; padding: var(--s-3) 4px; }
+  .cw__step, .cw__digit { width: 44px; }
+  .cw__text { font-size: 11.5px; }
+  .cw__output { padding: var(--s-3); }
+}

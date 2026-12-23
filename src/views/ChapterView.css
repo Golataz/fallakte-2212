@@ -157,7 +157,7 @@
   transform: rotate(-2deg);
 }
 
-.chapter__grid { grid-template-columns: minmax(0, 300px); }
+.chapter__grid { grid-template-columns: repeat(auto-fill, minmax(0, 300px)); }
 
 /* Abschluss */
 .chapter__done {

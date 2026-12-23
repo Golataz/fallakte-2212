@@ -63,6 +63,8 @@ export interface Lead {
   /** Rätsel, mit dessen Lösung die Spur gesichert ist. */
   source: string;
   sourceCode: string;
+  /** Neuer Stand der Spur, sobald ein späteres Rätsel gelöst ist. */
+  update?: { source: string; sourceCode: string; detail: string; label?: string };
 }
 
 export const LEADS: Lead[] = [
@@ -73,5 +75,11 @@ export const LEADS: Lead[] = [
     detail: 'Hat den Vorfallsbericht 041 nachträglich verändert. Identität ungeklärt.',
     source: 'k1-bw01',
     sourceCode: 'BW-01',
+    update: {
+      source: 'k2-bw03',
+      sourceCode: 'BW-03',
+      label: 'Notfallkennung',
+      detail: 'Vergeben vom Büro des Weihnachtsmanns. Hat Bericht 041 verfälscht und die Hausmitteilung verschickt. Wer die Kennung benutzt hat, ist offen.',
+    },
   },
 ];

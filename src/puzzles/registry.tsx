@@ -4,6 +4,8 @@ import { HNW01, HNW01_LOG } from './hnw01';
 import { HNW02, HNW02_SEQUENCE, HNW02_SERIES } from './hnw02';
 import { HNW03, HNW03_MAP, HNW03_ROUTE } from './hnw03';
 import { K1BW01, K1_ASSIGNMENT, K1_CLAIMS, K1_CONTRADICTIONS, K1_DOCUMENTS, K1_QUESTIONS } from './k1bw01';
+import { K2BW02, K2_PHOTO_ASSIGNMENT, K2_PHOTO_DOCUMENTS, K2_PHOTO_QUESTIONS } from './k2bw02';
+import { K2BW03, K2_CIPHER_ASSIGNMENT, K2_CIPHER_DOCUMENTS, K2_CIPHER_QUESTIONS } from './k2bw03';
 import { K1_FALSE_CLAIMS, verifyArgument, verifySequence } from './verify';
 import { usePuzzleProgress } from '../state/ProgressContext';
 import { TransmissionLog } from '../components/evidence/TransmissionLog';
@@ -13,6 +15,8 @@ import { RouteRecord } from '../components/evidence/RouteRecord';
 import { RoutePlanner } from '../components/evidence/RoutePlanner';
 import { CaseDossier } from '../components/evidence/CaseDossier';
 import { ContradictionBoard } from '../components/evidence/ContradictionBoard';
+import { PhotoAnalysis } from '../components/evidence/PhotoAnalysis';
+import { CipherWheel } from '../components/evidence/CipherWheel';
 
 export interface DocumentProps {
   solved: boolean;
@@ -93,6 +97,30 @@ export const PUZZLES: Record<string, PuzzleEntry> = {
         onDraft={onArrange}
         onComplete={onComplete}
         verify={verifyArgument}
+      />
+    ),
+  },
+  [K2BW02.id]: {
+    definition: K2BW02,
+    Document: (props) => (
+      <CaseDossier assignment={K2_PHOTO_ASSIGNMENT} documents={K2_PHOTO_DOCUMENTS} questions={K2_PHOTO_QUESTIONS} {...props} />
+    ),
+    PreStage: ({ completed, arrangement, onArrange, onComplete }) => (
+      <PhotoAnalysis found={arrangement ?? []} completed={completed} onFound={onArrange} onComplete={onComplete} />
+    ),
+  },
+  [K2BW03.id]: {
+    definition: K2BW03,
+    Document: (props) => (
+      <CaseDossier assignment={K2_CIPHER_ASSIGNMENT} documents={K2_CIPHER_DOCUMENTS} questions={K2_CIPHER_QUESTIONS} {...props} />
+    ),
+    PreStage: ({ completed, arrangement, onArrange, onComplete }) => (
+      <CipherWheel
+        draft={arrangement ?? []}
+        completed={completed}
+        onDraft={onArrange}
+        onComplete={onComplete}
+        verify={(digits) => verifySequence(K2BW03.id, digits)}
       />
     ),
   },

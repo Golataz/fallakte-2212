@@ -3,6 +3,8 @@ import { HNW01 } from './hnw01';
 import { HNW02, HNW02_SEQUENCE } from './hnw02';
 import { HNW03, HNW03_ROUTE } from './hnw03';
 import { K1BW01, K1_CLAIMS } from './k1bw01';
+import { K2BW02 } from './k2bw02';
+import { K2BW03 } from './k2bw03';
 
 /**
  * Lösungsprüfung. Bewusst asynchron, damit sie später ohne Umbau der
@@ -18,12 +20,16 @@ const SOLUTIONS: Record<string, string> = {
   [HNW02.id]: HNW02.solution,
   [HNW03.id]: HNW03.solution,
   [K1BW01.id]: K1BW01.solution,
+  [K2BW02.id]: K2BW02.solution,
+  [K2BW03.id]: K2BW03.solution,
 };
 
 /** Lösungen von Sortier-Vorstufen. */
 const SEQUENCES: Record<string, string[]> = {
   [HNW02.id]: HNW02_SEQUENCE,
   [HNW03.id]: HNW03_ROUTE,
+  // Zahlenschlüssel der Hausmitteilung: Satznummern aus dem Versionsprotokoll von Bericht 041.
+  [K2BW03.id]: ['4', '2', '5', '8', '6'],
 };
 
 /** Eigene Vereinheitlichung der Eingabe für einzelne Rätsel. */
@@ -33,11 +39,17 @@ const NORMALIZERS: Record<string, (s: string) => string> = {
     const t = normalize(s).replace(/\s+/g, '').replace(/minuten|minute|min\.?/g, '').replace(/^f(ü|ue)nf$/, '5');
     return /^\d+$/.test(t) ? String(Number(t)) : t;
   },
+  // Ausweisnummer: nur die Ziffern zählen („Nr. 7138“, „71 38“).
+  [K2BW02.id]: (s) => s.replace(/\D/g, ''),
+  // Absendende Stelle: jede Schreibweise mit „Weihnachtsmann“ (z. B. „Büro des Weihnachtsmanns“).
+  [K2BW03.id]: (s) => (/weihnachtsman/.test(normalize(s).replace(/\s+/g, '')) ? 'weihnachtsmann' : normalize(s)),
 };
 
 /** Ergebnis, das nach dem Lösen gespeichert und angezeigt wird, wenn es nicht die Eingabe selbst ist. */
 const RESULTS: Record<string, string> = {
   [K1BW01.id]: 'GESCHENKARCHIV',
+  [K2BW02.id]: 'NR. 7138',
+  [K2BW03.id]: 'BÜRO DES WEIHNACHTSMANNS',
 };
 
 export const verifyLocally: Verifier = async (puzzleId, input) => {

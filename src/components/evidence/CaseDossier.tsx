@@ -70,6 +70,10 @@ function Block({ block, cs }: { block: DocBlock; cs: ClaimState }) {
           <p>{block.text}</p>
         </div>
       );
+    case 'code':
+      return (
+        <pre className="cdoc__code mono">{block.lines.join('\n')}</pre>
+      );
     case 'claims':
       return (
         <ol className="cdoc__claims">

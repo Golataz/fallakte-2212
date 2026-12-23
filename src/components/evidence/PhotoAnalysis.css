@@ -1,0 +1,108 @@
+.pa { display: flex; flex-direction: column; gap: var(--s-4); }
+.pa__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; }
+.pa__label { font-size: 10.5px; color: var(--c-brass); }
+.pa__count { font-size: 10.5px; color: var(--c-text-soft); }
+.pa__count--ok { color: var(--c-ok); }
+.pa__instruction { margin: 0; font-size: 16px; line-height: 1.55; color: var(--c-text); }
+
+.pa__frame {
+  position: relative;
+  border: 1px solid var(--c-line-strong);
+  background: #050607;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.6);
+}
+.pa__viewport { overflow: auto; max-height: min(70vh, 560px); overscroll-behavior: contain; }
+.pa__image { display: block; height: auto; max-width: none; cursor: crosshair; transition: filter 120ms linear; user-select: none; -webkit-tap-highlight-color: transparent; }
+.pa-svg-mono { font-family: var(--f-mono); letter-spacing: 0.04em; }
+
+.pa__hud {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding: 8px 10px;
+  font-size: 10px;
+  color: rgba(230, 236, 230, 0.78);
+  text-shadow: 0 1px 2px #000;
+  pointer-events: none;
+}
+.pa__rec {
+  display: inline-block;
+  width: 7px; height: 7px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #c0392b;
+  animation: paRec 1.6s steps(1) infinite;
+}
+@keyframes paRec { 50% { opacity: 0.2; } }
+
+.pa__marker circle { fill: rgba(196,165,109,0.18); stroke: var(--c-brass-bright); stroke-width: 2; }
+.pa__marker text { fill: var(--c-brass-bright); font-weight: 700; }
+
+.pa__controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3) var(--s-5);
+  padding: var(--s-4);
+  border: 1px solid var(--c-line);
+  background: rgba(10,13,18,0.5);
+}
+.pa__slider { display: flex; flex-direction: column; gap: 6px; }
+.pa__slider span { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--c-text-soft); }
+.pa__slider b { color: var(--c-brass-bright); font-weight: 500; }
+.pa__slider input { width: 100%; accent-color: var(--c-brass); }
+.pa__toggles { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
+.pa__zoom { display: flex; gap: 6px; }
+.pa__toggle {
+  padding: 8px 12px;
+  font-size: 10.5px;
+  color: var(--c-text-soft);
+  background: none;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: color 200ms var(--ease), border-color 200ms var(--ease), background 200ms var(--ease);
+}
+.pa__toggle:hover { color: var(--c-brass-bright); border-color: var(--c-brass); }
+.pa__toggle--on { color: var(--c-bg); background: var(--c-brass); border-color: var(--c-brass); }
+.pa__toggle--on:hover { color: var(--c-bg); }
+
+.pa__msg { margin: 0; padding: var(--s-2) var(--s-3); font-size: 15px; border-left: 2px solid; }
+.pa__msg--ok    { color: var(--c-ok); border-color: var(--c-ok); }
+.pa__msg--faint { color: var(--c-brass-bright); border-color: var(--c-brass); }
+.pa__msg--miss  { color: var(--c-text-soft); border-color: var(--c-faint); }
+
+.pa__findings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.pa__findings li {
+  display: flex;
+  gap: var(--s-3);
+  padding: var(--s-3);
+  border: 1px solid var(--c-line);
+  background: rgba(196,165,109,0.04);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--c-text);
+  animation: viewIn 400ms var(--ease) both;
+}
+.pa__findings strong { color: var(--c-brass-bright); font-weight: 600; }
+.pa__finding-no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px; height: 24px;
+  border: 1px solid var(--c-brass);
+  border-radius: 50%;
+  font-size: 11px;
+  color: var(--c-brass-bright);
+}
+
+.pa__done { padding: var(--s-3) var(--s-4); border: 1px solid rgba(138,167,123,0.4); background: rgba(138,167,123,0.06); }
+.pa__done p { margin: 0; font-size: 15px; color: var(--c-text-soft); }
+.pa__done-title { margin-bottom: 4px !important; font-size: 11px !important; color: var(--c-ok) !important; }
+
+@media (max-width: 560px) {
+  .pa__controls { grid-template-columns: 1fr; padding: var(--s-3); }
+  .pa__hud { font-size: 8.5px; padding: 6px 8px; }
+  .pa__findings li, .pa__msg { font-size: 14.5px; }
+}
