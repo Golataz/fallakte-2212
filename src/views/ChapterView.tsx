@@ -161,6 +161,9 @@ export function ChapterView({ chapter, onBack, onDenied }: Props) {
               <p>{CHAPTER.giftNote}</p>
               <button type="button" className="btn" onClick={onBack}>Zur Übersicht</button>
             </div>
+            {CHAPTER.view === 'kapitel-2' && (
+              <p className="chapter__next mono">Bis dahin gehen weitere Unterlagen ein: Nachträge zur Akte, in der Übersicht</p>
+            )}
             {next && (
               <p className="chapter__next mono">
                 Nächster Abschnitt: Kapitel {ROMAN[CHAPTERS.indexOf(next)]} · {formatDate(next.date)} ·{' '}

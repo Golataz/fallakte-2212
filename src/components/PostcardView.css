@@ -1,0 +1,18 @@
+.pcard {
+  display: grid; grid-template-columns: 1fr 1fr; max-width: 640px;
+  color: var(--c-ink); background: var(--c-paper); border: 8px solid #f3e8cc;
+  box-shadow: 0 14px 30px -12px rgba(0,0,0,0.7); animation: viewIn 600ms var(--ease) both;
+}
+.pcard__scene { position: relative; min-height: 230px; overflow: hidden; }
+.pcard__scene > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pcard__quinn { position: absolute; left: 12%; bottom: 7%; width: 34%; }
+.pcard__text { position: relative; padding: var(--s-4); font-family: var(--f-display); font-size: 21px; line-height: 1.3; }
+.pcard__text p + p { margin-top: var(--s-2); }
+.pcard__stamp {
+  float: right; display: grid; place-items: center; width: 50px; height: 60px; margin: 0 0 var(--s-3) var(--s-3);
+  font-size: 28px; font-weight: 600; letter-spacing: 0; color: var(--c-stamp); border: 2px dashed var(--c-stamp); background: #f6ecd2;
+}
+.pcard__place, .pcard__sender { display: block; font-size: 10px; color: var(--c-ink-soft); }
+.pcard__place { margin-bottom: var(--s-4); }
+.pcard__sender { margin-top: var(--s-4); }
+@media (max-width: 560px) { .pcard { grid-template-columns: 1fr; } .pcard__scene { min-height: 210px; } }

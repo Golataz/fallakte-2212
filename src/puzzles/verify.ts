@@ -5,6 +5,7 @@ import { HNW03, HNW03_ROUTE } from './hnw03';
 import { K1BW01, K1_CLAIMS } from './k1bw01';
 import { K2BW02 } from './k2bw02';
 import { K2BW03 } from './k2bw03';
+import { NT01, YARD_SOLUTION } from './nt01';
 
 /**
  * Lösungsprüfung. Bewusst asynchron, damit sie später ohne Umbau der
@@ -22,6 +23,7 @@ const SOLUTIONS: Record<string, string> = {
   [K1BW01.id]: K1BW01.solution,
   [K2BW02.id]: K2BW02.solution,
   [K2BW03.id]: K2BW03.solution,
+  [NT01.id]: NT01.solution,
 };
 
 /** Lösungen von Sortier-Vorstufen. */
@@ -30,6 +32,7 @@ const SEQUENCES: Record<string, string[]> = {
   [HNW03.id]: HNW03_ROUTE,
   // Zahlenschlüssel der Hausmitteilung: Satznummern aus dem Versionsprotokoll von Bericht 041.
   [K2BW03.id]: ['4', '2', '5', '8', '6'],
+  [NT01.id]: YARD_SOLUTION,
 };
 
 /** Eigene Vereinheitlichung der Eingabe für einzelne Rätsel. */
@@ -39,6 +42,8 @@ const NORMALIZERS: Record<string, (s: string) => string> = {
     const t = normalize(s).replace(/\s+/g, '').replace(/minuten|minute|min\.?/g, '').replace(/^f(ü|ue)nf$/, '5');
     return /^\d+$/.test(t) ? String(Number(t)) : t;
   },
+  // Uhrzeit: „20:36“, „20.36 Uhr“, „2036“, „8:36“
+  [NT01.id]: (s) => s.replace(/\D/g, '').replace(/^0?8(?=\d\d$)/, '20'),
   // Ausweisnummer: nur die Ziffern zählen („Nr. 7138“, „71 38“).
   [K2BW02.id]: (s) => s.replace(/\D/g, ''),
   // Absendende Stelle: jede Schreibweise mit „Weihnachtsmann“ (z. B. „Büro des Weihnachtsmanns“).
@@ -48,6 +53,7 @@ const NORMALIZERS: Record<string, (s: string) => string> = {
 /** Ergebnis, das nach dem Lösen gespeichert und angezeigt wird, wenn es nicht die Eingabe selbst ist. */
 const RESULTS: Record<string, string> = {
   [K1BW01.id]: 'GESCHENKARCHIV',
+  [NT01.id]: 'ALTE STERNWARTE',
   [K2BW02.id]: 'NR. 7138',
   [K2BW03.id]: 'BÜRO DES WEIHNACHTSMANNS',
 };

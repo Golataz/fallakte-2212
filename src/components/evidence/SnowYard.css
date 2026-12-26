@@ -1,0 +1,76 @@
+@import './PhotoAnalysis.css';
+.yard { display: flex; flex-direction: column; gap: var(--s-4); }
+.yard__label { font-size: 10.5px; color: var(--c-brass); }
+.yard__instruction { font-size: 16px; line-height: 1.55; color: var(--c-text); }
+.yard__help { font-size: 14.5px; line-height: 1.5; color: var(--c-text-soft); }
+.yard__tools { display: flex; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
+.yard__tools > div { display: flex; gap: 6px; }
+.yard__tool {
+  padding: 9px 12px; font-size: 10.5px; color: var(--c-text-soft);
+  background: none; border: 1px solid var(--c-line-strong); border-radius: var(--radius); cursor: pointer;
+}
+.yard__tool:hover { color: var(--c-brass-bright); border-color: var(--c-brass); }
+.yard__tool--on, .yard__tool--on:hover { color: var(--c-bg); background: var(--c-brass); }
+
+.yard__board {
+  display: grid;
+  grid-template-columns: 20px repeat(8, minmax(0, 1fr)) 34px;
+  gap: 4px 0;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.yard__axis { display: grid; place-items: center; font-size: 11px; letter-spacing: 0; color: var(--c-muted); }
+.yard__rows { display: grid; grid-template-rows: repeat(8, minmax(0, 1fr)); }
+.yard__field {
+  position: relative;
+  grid-column: 2 / 10;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  aspect-ratio: 1;
+  background: linear-gradient(160deg, #cfd8de, #aebbc5);
+  border: 1px solid var(--c-line-strong);
+}
+.yard__cell {
+  position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; padding: 0;
+  background: none; border: 0; border-right: 1px solid rgba(40,56,72,0.22); border-bottom: 1px solid rgba(40,56,72,0.22);
+  color: #2b3a48; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.yard__cell:hover:not(:disabled) { background: rgba(255,255,255,0.3); }
+.yard__cell:focus-visible { outline: 2px solid #7a5a1c; outline-offset: -2px; z-index: 2; }
+.yard__cell:disabled { cursor: default; }
+.yard__cell svg { width: 74%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.yard__cell--tree { background: rgba(48,78,66,0.35); }
+.yard__cell--fountain { background: rgba(52,82,110,0.35); }
+.yard__cell--gate { box-shadow: inset 0 0 0 3px #8c6a2c; }
+.yard__lamp {
+  position: absolute; left: 2px; top: 2px; padding: 1px 3px;
+  font-size: 9px; line-height: 1.1; font-style: normal; letter-spacing: 0; color: #3a2a08; background: #f0d38a; border-radius: 2px;
+}
+.yard__note { font-size: 20px; line-height: 1; }
+.yard__note--x { color: #5d6d7b; }
+.yard__note--o { color: #1f5c86; }
+.yard__trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.yard__trail polyline { fill: none; stroke: #9b3b2c; stroke-width: 0.08; stroke-linejoin: round; stroke-linecap: round; opacity: 0.55; }
+.yard__trail ellipse { fill: #5b2a20; }
+
+.yard__count {
+  display: flex; align-items: center; justify-content: center; gap: 3px; min-width: 0; padding: 6px 0;
+  background: none; border: 0; color: var(--c-text); letter-spacing: 0; cursor: pointer;
+}
+.yard__count b { font-size: 15px; font-weight: 500; }
+.yard__count small { font-size: 10px; color: var(--c-muted); }
+.yard__count--edited b { color: var(--c-brass-bright); }
+.yard__count:disabled { cursor: default; }
+
+.yard__legend { display: flex; flex-wrap: wrap; gap: 4px var(--s-4); margin: 0; padding: 0; list-style: none; font-size: 10px; color: var(--c-text-soft); }
+.yard__msg { padding: var(--s-2) var(--s-3); font-size: 15px; color: var(--c-text); border-left: 2px solid var(--c-alert); background: var(--c-alert-bg); }
+
+@media (max-width: 560px) {
+  .yard__board { width: calc(100% + 2 * var(--s-3)); margin-inline: calc(var(--s-3) * -1); grid-template-columns: 16px repeat(8, minmax(0, 1fr)) 28px; }
+  .yard__lamp { font-size: 8px; left: 1px; top: 1px; padding: 0 2px; }
+}
+
+/* Randzahlen dürfen die Zeilen nicht über die Höhe des Hofplans hinaus strecken. */
+.yard__rows > * { min-height: 0; padding-block: 0; line-height: 1; overflow: hidden; }

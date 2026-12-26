@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Panel } from '../components/Panel';
 import { CASE, CHAPTERS } from '../data/case';
 import { isPreview, isReleased } from '../lib/release';
@@ -6,6 +6,8 @@ import { ACCESS_ID } from '../puzzles/final';
 import { CHAPTER_CONTENTS } from '../data/chapters';
 import type { ViewId } from '../hooks/useView';
 import { GiftParcel } from '../components/GiftParcel';
+import { INTERLUDES, INTERLUDE_TEXT } from '../data/interludes';
+import { useInterludeAccess } from '../state/interludes';
 import { useOpenLeads } from '../state/leads';
 import { useProgressState } from '../state/ProgressContext';
 import './SystemView.css';
@@ -37,6 +39,7 @@ export function SystemView({ onLeave, onOpenChapter }: Props) {
   const { puzzles } = useProgressState();
   const granted = !!puzzles[ACCESS_ID]?.solvedAt;
   const leads = useOpenLeads();
+  const interludeAccess = useInterludeAccess();
   const [lines, setLines] = useState(() => (skipBoot() ? BOOT.length : 0));
   const ready = lines >= BOOT.length;
   const [showContent, setShowContent] = useState(() => skipBoot());
@@ -58,6 +61,35 @@ export function SystemView({ onLeave, onOpenChapter }: Props) {
   }, [lines, ready]);
 
   if (!granted) return null;
+
+  const solvedNotes = INTERLUDES.filter((n) => puzzles[n.id]?.solvedAt).length;
+  const openNote = INTERLUDES.some((n) => n.puzzleId && isReleased(n.date) && !puzzles[n.id]?.solvedAt);
+  const nextNote = INTERLUDES.find((n) => !puzzles[n.id]?.solvedAt);
+  const interludeRow = (
+    <>
+      <span className="system__chapter-nr mono" aria-hidden>+</span>
+      <span className="system__chapter-label">
+        {INTERLUDE_TEXT.title}
+        {interludeAccess && <span className="system__chapter-sub">{solvedNotes} von {INTERLUDES.length} ausgewertet</span>}
+      </span>
+      <span className="system__chapter-date mono">{formatDate((nextNote ?? INTERLUDES[INTERLUDES.length - 1]).date)}</span>
+    </>
+  );
+  const interludes = interludeAccess ? (
+    <li className="system__row">
+      <button type="button" className="system__chapter system__chapter--open" onClick={() => onOpenChapter('nachtraege')}>
+        {interludeRow}
+        <span className={`system__chapter-state mono system__chapter-state--${nextNote ? 'open' : 'ok'}`}>
+          {!nextNote ? 'Abgeschlossen' : openNote ? 'Freigegeben →' : 'Erwartet →'}
+        </span>
+      </button>
+    </li>
+  ) : (
+    <li className="system__chapter system__chapter--locked">
+      {interludeRow}
+      <span className="system__chapter-state mono">Gesperrt</span>
+    </li>
+  );
 
   return (
     <div className="system view-enter">
@@ -100,6 +132,8 @@ export function SystemView({ onLeave, onOpenChapter }: Props) {
             <h4 id="sys-chapters" className="system__head mono">Ermittlungsabschnitte</h4>
             <ol className="system__list">
               {CHAPTERS.map((c, i) => {
+                // Die Nachträge stehen zwischen Kapitel II und III.
+                const before = c.id === 'aufloesung' ? interludes : null;
                 const content = CHAPTER_CONTENTS.find((x) => x.id === c.id);
                 const done = !!content?.evidence.every((s) => !!puzzles[s.puzzleId ?? s.id]?.solvedAt);
                 const row = (
@@ -114,7 +148,9 @@ export function SystemView({ onLeave, onOpenChapter }: Props) {
                 );
                 if (content && isReleased(c.date)) {
                   return (
-                    <li key={c.id} className="system__row">
+                    <Fragment key={c.id}>
+                    {before}
+                    <li className="system__row">
                       <button type="button" className="system__chapter system__chapter--open" onClick={() => onOpenChapter(content.view)}>
                         {row}
                         <span className={`system__chapter-state mono${done ? ' system__chapter-state--ok' : ' system__chapter-state--open'}`}>
@@ -123,13 +159,17 @@ export function SystemView({ onLeave, onOpenChapter }: Props) {
                       </button>
                       {done && <GiftParcel gift={content.gift} />}
                     </li>
+                    </Fragment>
                   );
                 }
                 return (
-                  <li key={c.id} className="system__chapter system__chapter--locked">
-                    {row}
-                    <span className="system__chapter-state mono">Gesperrt</span>
-                  </li>
+                  <Fragment key={c.id}>
+                    {before}
+                    <li className="system__chapter system__chapter--locked">
+                      {row}
+                      <span className="system__chapter-state mono">Gesperrt</span>
+                    </li>
+                  </Fragment>
                 );
               })}
             </ol>

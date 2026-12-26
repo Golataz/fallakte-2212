@@ -123,9 +123,10 @@ export function usePuzzleProgress(puzzleId: string, maxHints: number) {
 /**
  * Test-Hilfe: `?reset` in der Adresse löscht den gespeicherten Fortschritt
  * und entfernt den Parameter wieder aus der Adresse.
- * `?reset=kapitel-1` setzt nur die Rätsel von Kapitel I zurück (Ids „k1-…“), `?reset=kapitel-2` die von Kapitel II.
+ * `?reset=kapitel-1` setzt nur die Rätsel von Kapitel I zurück (Ids „k1-…“), `?reset=kapitel-2` die von Kapitel II,
+ * `?reset=nachtraege` die Nachträge.
  */
-const RESET_SCOPES: Record<string, string> = { 'kapitel-1': 'k1-', 'kapitel-2': 'k2-' };
+const RESET_SCOPES: Record<string, string> = { 'kapitel-1': 'k1-', 'kapitel-2': 'k2-', nachtraege: 'nt-' };
 
 export function consumeResetParam(store: ProgressStore = defaultProgressStore) {
   const url = new URL(window.location.href);
