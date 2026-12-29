@@ -80,7 +80,7 @@ export function SnowYard({ draft, completed, onDraft, onComplete, verify }: Prop
       save(path, next);
     };
     return (
-      <button key={key} type="button" className={`yard__count mono${value !== raw ? ' yard__count--edited' : ''}`}
+      <button key={key} type="button" className={`yard__count mono${value !== raw ? ' yard__count--edited' : ''}${value === own ? ' yard__count--match' : ''}`}
         onClick={lower} disabled={completed}
         aria-label={`${name}: Zählerstand ${raw}, eigene Notiz ${value}, gezeichnet ${own}`}>
         <b>{value}</b><small>{own}</small>
@@ -100,7 +100,7 @@ export function SnowYard({ draft, completed, onDraft, onComplete, verify }: Prop
       {!completed && (
         <>
           <p className="yard__instruction">{NT01_TEXT.instruction}</p>
-          <p className="yard__help">{NT01_TEXT.counters}</p>
+          <ul className="yard__help">{NT01_TEXT.steps.map((t) => <li key={t}>{t}</li>)}</ul>
           <div className="yard__tools">
             <div role="group" aria-label="Werkzeug">
               {(['draw', 'note'] as const).map((m) => (
@@ -110,7 +110,10 @@ export function SnowYard({ draft, completed, onDraft, onComplete, verify }: Prop
                 </button>
               ))}
             </div>
-            <button type="button" className="yard__tool mono" onClick={() => save([YARD_START])}>{NT01_TEXT.clear}</button>
+            <div>
+              <button type="button" className="yard__tool mono" onClick={() => save([YARD_START])}>{NT01_TEXT.clear}</button>
+              <button type="button" className="yard__tool mono" onClick={() => save(path, new Map([...extras].filter(([k]) => !/^[cr]\d$/.test(k))))}>{NT01_TEXT.resetCounters}</button>
+            </div>
           </div>
         </>
       )}
@@ -166,7 +169,7 @@ export function SnowYard({ draft, completed, onDraft, onComplete, verify }: Prop
       <ul className="yard__legend mono">
         <li>D1 Haupteingang</li>
         {Object.entries(YARD_GATES).map(([id, name]) => <li key={id}>{id} Tor {name}</li>)}
-        <li>Kleine Zahl am Rand: von Ihnen gezeichnete Felder</li>
+        <li>L1 bis L4 Laternen</li>
       </ul>
 
       {completed ? (

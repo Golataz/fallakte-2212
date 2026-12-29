@@ -1,0 +1,40 @@
+@import './PhotoAnalysis.css';
+.tnote { display: flex; flex-direction: column; gap: var(--s-4); }
+.tnote__label { font-size: 10.5px; color: var(--c-brass); }
+.tnote__text { font-size: 16px; line-height: 1.55; color: var(--c-text-soft); }
+.tnote__ink text { font-family: var(--f-display); font-size: 21px; font-weight: 600; font-style: italic; fill: #22395a; }
+
+.tnote__board, .tnote__tray { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; max-width: 640px; margin: 0 auto; }
+.tnote__board { border: 1px solid var(--c-line-strong); background: rgba(10,13,18,0.55); }
+.tnote__tray { gap: 12px 10px; padding: var(--s-4) 0; }
+.tnote__slot { position: relative; aspect-ratio: 120 / 88; min-width: 0; padding: 0; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tnote__board .tnote__slot { box-shadow: inset 0 0 0 0.5px var(--c-line-strong); }
+.tnote__slot:focus-visible { outline: 2px solid var(--c-brass-bright); outline-offset: 2px; z-index: 3; }
+/* Schnipsel ragen mit ihren Risskanten über den Platz hinaus. */
+.tnote__scrap { position: absolute; left: -6.667%; top: -9.09%; width: 113.333%; height: 118.18%; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5)); }
+.tnote__slot--on { z-index: 2; }
+.tnote__slot--on .tnote__scrap { transform: scale(1.06); filter: drop-shadow(0 0 5px var(--c-brass-bright)); }
+
+.tnote__tool { align-self: flex-start; padding: 9px 12px; font-size: 10.5px; color: var(--c-text-soft); background: none; border: 1px solid var(--c-line-strong); border-radius: var(--radius); cursor: pointer; }
+.tnote__tool:hover { color: var(--c-brass-bright); border-color: var(--c-brass); }
+.tnote__msg { padding: var(--s-2) var(--s-3); font-size: 15px; color: var(--c-text); border-left: 2px solid var(--c-alert); background: var(--c-alert-bg); }
+
+.tnote__photo { margin: 0; }
+.tnote__photo figcaption { margin-bottom: var(--s-2); font-size: 10.5px; color: var(--c-muted); }
+.tnote__sheet { display: grid; grid-template-columns: 18px repeat(12, minmax(0, 1fr)); grid-template-rows: 20px repeat(6, minmax(0, 1fr)); max-width: 660px; margin: 0 auto; }
+.tnote__axis { display: grid; place-items: center; min-height: 0; font-size: 11px; letter-spacing: 0; color: var(--c-text-soft); }
+.tnote__front, .tnote__back { grid-column: 2 / 14; grid-row: 2 / 8; width: 100%; aspect-ratio: 480 / 264; display: block; }
+.tnote__back { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); background: #e9dcbb; }
+.tnote__back button { min-width: 0; min-height: 0; padding: 0; font-family: var(--f-mono); font-size: 17px; line-height: 1; color: #2a2318; background: none; border: 0; box-shadow: inset 0 0 0 0.4px rgba(125,147,168,0.7); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tnote__back button[aria-pressed='true'] { color: #fbf4e2; background: #8f3a2c; }
+.tnote__back button:focus-visible { outline: 2px solid #7a5a1c; outline-offset: -2px; }
+.tnote__back svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.6; }
+.tnote__read { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-3) var(--s-4); border: 1px solid var(--c-line); }
+.tnote__read > span { font-size: 10.5px; color: var(--c-muted); }
+.tnote__read p { font-size: 16px; letter-spacing: 0.12em; color: var(--c-brass-bright); overflow-wrap: anywhere; }
+
+@media (max-width: 560px) {
+  .tnote__board, .tnote__tray, .tnote__sheet { width: calc(100% + 2 * var(--s-3)); max-width: none; margin-inline: calc(var(--s-3) * -1); }
+  .tnote__sheet { grid-template-columns: 13px repeat(12, minmax(0, 1fr)); }
+  .tnote__back button { font-size: 14px; }
+}

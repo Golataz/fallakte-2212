@@ -7,6 +7,7 @@ export interface Postcard {
   fragment: string;
   place: string;
   lines: string[];
+  scene?: 'sternwarte' | 'glockenturm';
 }
 
 export interface Interlude extends EvidenceSlot {
@@ -24,7 +25,15 @@ export const INTERLUDES: Interlude[] = [
       lines: ['Von hier oben sieht man alles.', 'Sogar, wer nachts noch Licht hat.', 'Such weiter. Du bist nah dran.'],
     },
   },
-  { id: 'nt-02', code: 'NT-02', title: 'Nachtrag 02', date: '2026-12-29' },
+  {
+    id: 'nt-02', code: 'NT-02', title: 'Der zerrissene Zettel', date: '2026-12-29', puzzleId: 'nt-02',
+    postcard: {
+      fragment: 'O',
+      place: 'Glockenturm',
+      scene: 'glockenturm',
+      lines: ['Manches hat zwei Seiten.', 'Wer nur eine kennt, urteilt zu früh.', 'Halte dir Silvester frei.'],
+    },
+  },
   { id: 'nt-03', code: 'NT-03', title: 'Nachtrag 03', date: '2026-12-31' },
   { id: 'nt-04', code: 'NT-04', title: 'Nachtrag 04', date: '2027-01-02' },
 ];
@@ -47,5 +56,13 @@ export const INTERLUDE_LEADS: Lead[] = [
     detail: 'Quinn verließ den Hof um 20:36 Uhr Richtung Alte Sternwarte. Dort wartete jemand mit einem Schlitten.',
     source: 'nt-01',
     sourceCode: 'NT-01',
+  },
+  {
+    id: 'glockenturm',
+    code: 'NT-2',
+    label: 'Glockenturm',
+    detail: 'Die verborgene Nachricht auf dem Zettel nennt Mitternacht und den Glockenturm. Um diese Zeit ist er nur an Silvester besetzt.',
+    source: 'nt-02',
+    sourceCode: 'NT-02',
   },
 ];

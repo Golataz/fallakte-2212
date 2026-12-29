@@ -18,7 +18,7 @@ export type DocBlock =
   | { type: 'para'; text: string; emphasis?: boolean }
   | { type: 'list'; items: string[] }
   | { type: 'quote'; lines: string[] }
-  | { type: 'table'; head: string[]; rows: string[][] }
+  | { type: 'table'; label?: string; head: string[]; rows: string[][] }
   | { type: 'note'; label: string; text: string }
   /** Systemausdruck in Festbreitenschrift, z. B. ein verschlüsselter Text. */
   | { type: 'code'; lines: string[] }

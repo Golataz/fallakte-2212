@@ -34,10 +34,14 @@ export const YARD_SOLUTION =
 
 export const NT01_TEXT = {
   label: 'Stufe 1 · Fährte rekonstruieren',
-  instruction:
-    'Zeichnen Sie Quinns Weg vom Haupteingang (D1) bis zu einem der vier Tore. Tippen Sie dazu Feld für Feld an oder gleich das Ende einer geraden Strecke. Antippen eines Feldes der Fährte kürzt sie bis dorthin.',
-  counters:
-    'Am Rand stehen die abgelesenen Zählerstände. Durch Antippen lassen sie sich für Ihre eigenen Berechnungen verringern.',
+  instruction: 'Zeichnen Sie Quinns Weg vom Haupteingang (D1) bis zu einem der vier Tore.',
+  steps: [
+    'Fährte: Tippen Sie das nächste Feld an oder gleich das Ende einer geraden Strecke. Tippen Sie ein Feld der Fährte an, wird sie bis dorthin gekürzt.',
+    'Notiz: Markieren Sie Felder mit × (ausgeschlossen) oder ○ (vermutet).',
+    'Große Zahl am Rand: Zählerstand des Sensors. Jedes Antippen zieht eins ab, zum Beispiel für Schritte, die nicht von Quinn stammen.',
+    'Kleine Zahl am Rand: Felder, die Sie dort bereits gezeichnet haben. Stimmen beide Zahlen überein, werden sie grün.',
+  ],
+  resetCounters: 'Zähler zurücksetzen',
   draw: 'Fährte',
   note: 'Notiz',
   clear: 'Fährte löschen',
@@ -80,7 +84,8 @@ export const NT01_DOCUMENTS: CaseDocument[] = [
     style: 'printout',
     stamp: 'Systemausdruck',
     blocks: [
-      { type: 'table', head: ['Spalte', 'Stand', 'Reihe', 'Stand'], rows: YARD_COLS.map((c, i) => [c, String(YARD_COL_COUNTS[i]), YARD_ROWS[i], String(YARD_ROW_COUNTS[i])]) },
+      { type: 'table', label: 'Spalten: Wie oft wurde ein Feld der Spalte betreten?', head: YARD_COLS, rows: [YARD_COL_COUNTS.map(String)] },
+      { type: 'table', label: 'Reihen: Wie oft wurde ein Feld der Reihe betreten?', head: YARD_ROWS, rows: [YARD_ROW_COUNTS.map(String)] },
       {
         type: 'note',
         label: 'Funktionsweise',
@@ -156,9 +161,14 @@ export const NT01: PuzzleDefinition = {
   instructionLabel: 'Stufe 2 · Zeitpunkt',
   instruction: 'Um wie viel Uhr betrat Quinn das letzte Feld ihrer Fährte?',
   hints: [
-    'Reihe 6 zählt neun Schritte, hat aber nur acht Felder. Dort war also nicht nur Quinn unterwegs. Achten Sie darauf, wann die Zähler zuletzt auf null gestellt wurden.',
-    'Ziehen Sie nur den Rundgang von 20:10 Uhr ab, Feld für Feld, in Spalten und Reihen. Für Spalte H bleibt dann null: Quinn hat sie nie betreten. Nach 20:12 Uhr schaltete L4 nicht mehr, F7 scheidet also ebenfalls aus.',
-    'Die Fährte beginnt D1, C1, B1, A1 und endet am Tor in Spalte C. Für Stufe 2: Zählen Sie die Schritte zwischen zwei Laternen. Das Tempo blieb bis zum Schluss gleich.',
+    'Die Sensoren zählen alle Schritte, nicht nur Quinns. Das sieht man an Reihe 6: Dort wurden neun Schritte gezählt, die Reihe hat aber nur acht Felder, und Quinn betrat kein Feld zweimal. Laut Wachbuch war außer ihr nur die Torwache im Hof.',
+    'Nicht jeder Rundgang steckt in den Zahlen. Die Zähler wurden um 20:00 Uhr auf null gestellt. Der Rundgang um 19:40 Uhr zählt also nicht, der um 20:40 Uhr fiel aus. Es bleibt nur der von 20:10 Uhr: A6 – F6 – F7 – H7 – H3.',
+    'Gehen Sie diesen Rundgang Feld für Feld ab und ziehen Sie für jedes Feld eins von seiner Spalte und eins von seiner Reihe ab. Das erste Stück A6 bis F6 zum Beispiel nimmt den Spalten A bis F je eins und der Reihe 6 sechs. Eckfelder zählen nur einmal. Insgesamt sind es 13 Felder.',
+    'Für Quinn allein bleiben übrig: Spalten A 3, B 3, C 6, D 4, E 3, F 4, G 2, H 0. Reihen: 1 → 4, 2 → 4, 3 → 7, 4 → 3, 5 → 3, 6 → 2, 7 → 1, 8 → 1. Ihr Weg ist also 25 Felder lang.',
+    'Beginnen Sie am Ende. Reihe 8 hat nur einen Schritt, dort muss also das Zieltor liegen: C8 oder G8. Auch Reihe 7 hat nur einen Schritt, Quinn kam also gerade von oben. Über G8 steht auf G6 ein Baum. Der Weg endet deshalb mit C6 – C7 – C8.',
+    'Eine Laterne schaltet, wenn jemand ihr Feld betritt. Quinn war also auf D1, E2 und D5, aber nie auf F7. Reihe 6 hat für sie nur zwei Schritte, D5 liegt kurz vor dem Ziel: Der Weg endet mit D5 – D6 – C6 – C7 – C8.',
+    'Der Anfang des Weges lautet D1 – C1 – B1 – A1 – A2 – A3 – B3 – B4 – C4 – C3. Von dort geht es nach rechts zur Laterne auf E2. Für den Rest helfen die Zahlen am Rand.',
+    'Stufe 2: Zählen Sie auf der fertigen Fährte die Schritte von D1 (20:30 Uhr) bis E2 (20:33 Uhr). Es sind 12 Schritte in drei Minuten, also vier pro Minute. Zählen Sie nun die Schritte von D5 (20:35 Uhr) bis C8 und rechnen Sie die Zeit dazu.',
   ],
   answer: { label: 'Uhrzeit', placeholder: 'Uhrzeit eingeben ...', submit: 'Abgleichen' },
   solution: '20:36',

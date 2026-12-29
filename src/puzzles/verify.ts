@@ -5,6 +5,7 @@ import { HNW03, HNW03_ROUTE } from './hnw03';
 import { K1BW01, K1_CLAIMS } from './k1bw01';
 import { K2BW02 } from './k2bw02';
 import { K2BW03 } from './k2bw03';
+import { NT02, NOTE_SOLUTION } from './nt02';
 import { NT01, YARD_SOLUTION } from './nt01';
 
 /**
@@ -24,6 +25,7 @@ const SOLUTIONS: Record<string, string> = {
   [K2BW02.id]: K2BW02.solution,
   [K2BW03.id]: K2BW03.solution,
   [NT01.id]: NT01.solution,
+  [NT02.id]: NT02.solution,
 };
 
 /** Lösungen von Sortier-Vorstufen. */
@@ -33,6 +35,7 @@ const SEQUENCES: Record<string, string[]> = {
   // Zahlenschlüssel der Hausmitteilung: Satznummern aus dem Versionsprotokoll von Bericht 041.
   [K2BW03.id]: ['4', '2', '5', '8', '6'],
   [NT01.id]: YARD_SOLUTION,
+  [NT02.id]: NOTE_SOLUTION,
 };
 
 /** Eigene Vereinheitlichung der Eingabe für einzelne Rätsel. */
@@ -44,6 +47,8 @@ const NORMALIZERS: Record<string, (s: string) => string> = {
   },
   // Uhrzeit: „20:36“, „20.36 Uhr“, „2036“, „8:36“
   [NT01.id]: (s) => s.replace(/\D/g, '').replace(/^0?8(?=\d\d$)/, '20'),
+  // Ort: auch „Der Glockenturm“ oder „Mitternacht, Glockenturm“
+  [NT02.id]: (s) => (/glockenturm/.test(normalize(s).replace(/[\s-]+/g, '')) ? 'glockenturm' : normalize(s)),
   // Ausweisnummer: nur die Ziffern zählen („Nr. 7138“, „71 38“).
   [K2BW02.id]: (s) => s.replace(/\D/g, ''),
   // Absendende Stelle: jede Schreibweise mit „Weihnachtsmann“ (z. B. „Büro des Weihnachtsmanns“).

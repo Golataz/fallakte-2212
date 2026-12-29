@@ -53,6 +53,7 @@ function Block({ block, cs }: { block: DocBlock; cs: ClaimState }) {
     case 'table':
       return (
         <div className="cdoc__table-wrap">
+          {block.label && <span className="cdoc__note-label">{block.label}</span>}
           <table className="cdoc__table">
             <thead><tr>{block.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
             <tbody>
