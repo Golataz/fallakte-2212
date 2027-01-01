@@ -6,6 +6,7 @@ import { HNW03, HNW03_MAP, HNW03_ROUTE } from './hnw03';
 import { K1BW01, K1_ASSIGNMENT, K1_CLAIMS, K1_CONTRADICTIONS, K1_DOCUMENTS, K1_QUESTIONS } from './k1bw01';
 import { K2BW02, K2_PHOTO_ASSIGNMENT, K2_PHOTO_DOCUMENTS, K2_PHOTO_QUESTIONS } from './k2bw02';
 import { K2BW03, K2_CIPHER_ASSIGNMENT, K2_CIPHER_DOCUMENTS, K2_CIPHER_QUESTIONS } from './k2bw03';
+import { NT04, NT04_ASSIGNMENT, NT04_DOCUMENTS, NT04_QUESTIONS } from './nt04';
 import { NT03, NT03_ASSIGNMENT, NT03_DOCUMENTS, NT03_QUESTIONS } from './nt03';
 import { NT02, NT02_ASSIGNMENT, NT02_DOCUMENTS, NT02_QUESTIONS } from './nt02';
 import { NT01, NT01_ASSIGNMENT, NT01_DOCUMENTS, NT01_QUESTIONS } from './nt01';
@@ -19,6 +20,7 @@ import { RoutePlanner } from '../components/evidence/RoutePlanner';
 import { CaseDossier } from '../components/evidence/CaseDossier';
 import { ContradictionBoard } from '../components/evidence/ContradictionBoard';
 import { PhotoAnalysis } from '../components/evidence/PhotoAnalysis';
+import { DutyRoster } from '../components/evidence/DutyRoster';
 import { SkySignals } from '../components/evidence/SkySignals';
 import { TornNote } from '../components/evidence/TornNote';
 import { SnowYard } from '../components/evidence/SnowYard';
@@ -172,6 +174,21 @@ export const PUZZLES: Record<string, PuzzleEntry> = {
         onDraft={onArrange}
         onComplete={onComplete}
         verify={(colours) => verifySequence(NT03.id, colours)}
+      />
+    ),
+  },
+  [NT04.id]: {
+    definition: NT04,
+    Document: (props) => (
+      <CaseDossier assignment={NT04_ASSIGNMENT} documents={NT04_DOCUMENTS} questions={NT04_QUESTIONS} {...props} />
+    ),
+    PreStage: ({ completed, arrangement, onArrange, onComplete }) => (
+      <DutyRoster
+        draft={arrangement ?? []}
+        completed={completed}
+        onDraft={onArrange}
+        onComplete={onComplete}
+        verify={(entries) => verifySequence(NT04.id, entries)}
       />
     ),
   },

@@ -1,0 +1,53 @@
+@import './PhotoAnalysis.css';
+.duty { display: flex; flex-direction: column; gap: var(--s-4); }
+.duty__label { font-size: 10.5px; color: var(--c-brass); }
+.duty__text { font-size: 16px; line-height: 1.55; color: var(--c-text-soft); }
+.duty button { -webkit-tap-highlight-color: transparent; }
+.duty button:focus-visible { outline: 2px solid var(--c-brass-bright); outline-offset: 1px; z-index: 1; }
+
+.duty__tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); align-items: end; }
+.duty__sheet { min-width: 0; }
+.duty__sheet h4 { margin-bottom: var(--s-3); font-size: 11px; font-weight: 500; color: var(--c-text); }
+.duty__grid { display: grid; grid-template-columns: 112px repeat(5, minmax(0, 1fr)); gap: 3px; }
+.duty__col { display: grid; place-items: end center; padding-bottom: 5px; font-family: var(--f-mono); font-size: 12px; color: var(--c-text-soft); }
+.duty__col--tall > span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--f-body, inherit); font-size: 14px; }
+.duty__row { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 14px; color: var(--c-text); }
+.duty__mini { flex: none; width: 32px; height: 32px; border-radius: 3px; }
+.duty__cell { display: grid; place-items: center; min-width: 0; height: 44px; padding: 0; font-family: var(--f-mono); font-size: 21px; line-height: 1; color: var(--c-ink); background: var(--c-paper); border: 0; border-radius: 2px; cursor: pointer; }
+.duty__cell--no { color: #8f3a2c; background: #cdbd98; }
+.duty__cell--implied { color: rgba(143,58,44,0.4); background: #b9ab8a; }
+.duty__cell--yes { color: #f4f0df; background: #4d7146; }
+
+.duty__tool { align-self: flex-start; padding: 10px 12px; font-size: 10.5px; color: var(--c-text-soft); background: none; border: 1px solid var(--c-line-strong); border-radius: var(--radius); cursor: pointer; }
+.duty__tool:hover { color: var(--c-brass-bright); border-color: var(--c-brass); }
+.duty__msg { padding: var(--s-2) var(--s-3); font-size: 15px; color: var(--c-text); border-left: 2px solid var(--c-alert); background: var(--c-alert-bg); }
+
+.duty__staff { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.duty__person { display: grid; grid-template-columns: 76px 1fr auto; align-items: center; gap: var(--s-3) var(--s-4); padding: var(--s-2); border: 1px solid var(--c-line-strong); transition: opacity 200ms; }
+.duty__person--ok .duty__portrait { opacity: 0.45; }
+.duty__portrait { display: block; width: 76px; height: 76px; border: 3px solid #f3e8cc; }
+.duty__facts { display: flex; flex-direction: column; font-size: 15px; line-height: 1.4; color: var(--c-text-soft); }
+.duty__facts strong { font-size: 18px; font-weight: 600; color: var(--c-text); }
+.duty__choice { display: flex; gap: 6px; }
+.duty__choice button { min-height: 42px; padding: 0 12px; font: inherit; font-size: 14px; color: var(--c-text-soft); background: none; border: 1px solid var(--c-line-strong); border-radius: var(--radius); cursor: pointer; }
+.duty__choice button[aria-pressed='true'] { color: var(--c-brass-bright); border-color: var(--c-brass-bright); background: rgba(196,165,109,0.16); }
+
+.duty__row > span { min-width: 0; line-height: 1.15; }
+.duty__sheet--c, .duty__said { align-self: start; }
+.duty__said dl { margin: 0; }
+.duty__said dl > div { padding: 7px 0; border-top: 1px solid var(--c-line); }
+.duty__said dt { font-size: 13px; color: var(--c-brass); }
+.duty__said dd { margin: 0; font-size: 15px; line-height: 1.4; color: var(--c-text-soft); }
+
+@media (max-width: 860px) { .duty__tables { grid-template-columns: minmax(0, 1fr); } .duty__said { order: -1; } }
+@media (max-width: 560px) {
+  .duty__grid { grid-template-columns: 92px repeat(5, minmax(0, 1fr)); gap: 2px; }
+  .duty__row { gap: 5px; font-size: 12.5px; }
+  .duty__sheet--c .duty__row { font-size: 11.5px; }
+  .duty__mini { width: 28px; height: 28px; }
+  .duty__col { font-size: 11px; letter-spacing: -0.03em; }
+  .duty__person { grid-template-columns: 64px 1fr; }
+  .duty__portrait { width: 64px; height: 64px; }
+  .duty__choice { grid-column: 1 / -1; }
+  .duty__choice button { flex: 1; }
+}

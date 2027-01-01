@@ -5,6 +5,7 @@ import { HNW03, HNW03_ROUTE } from './hnw03';
 import { K1BW01, K1_CLAIMS } from './k1bw01';
 import { K2BW02 } from './k2bw02';
 import { K2BW03 } from './k2bw03';
+import { NT04, ROSTER_SOLUTION, STAFF } from './nt04';
 import { NT03, SKY_SOLUTION } from './nt03';
 import { NT02, NOTE_SOLUTION } from './nt02';
 import { NT01, YARD_SOLUTION } from './nt01';
@@ -28,6 +29,7 @@ const SOLUTIONS: Record<string, string> = {
   [NT01.id]: NT01.solution,
   [NT02.id]: NT02.solution,
   [NT03.id]: NT03.solution,
+  [NT04.id]: NT04.solution,
 };
 
 /** Lösungen von Sortier-Vorstufen. */
@@ -39,6 +41,7 @@ const SEQUENCES: Record<string, string[]> = {
   [NT01.id]: YARD_SOLUTION,
   [NT02.id]: NOTE_SOLUTION,
   [NT03.id]: SKY_SOLUTION,
+  [NT04.id]: ROSTER_SOLUTION,
 };
 
 /** Eigene Vereinheitlichung der Eingabe für einzelne Rätsel. */
@@ -54,6 +57,11 @@ const NORMALIZERS: Record<string, (s: string) => string> = {
   [NT02.id]: (s) => (/glockenturm/.test(normalize(s).replace(/[\s-]+/g, '')) ? 'glockenturm' : normalize(s)),
   // Wort: auch „Prosit Dienstplan“ oder „Dienst-Plan“
   [NT03.id]: (s) => normalize(s).replace(/[^a-zäöüß]/g, '').replace(/^prosit/, '').replace(/^der/, ''),
+  // Zwei Namen in beliebiger Reihenfolge und Verbindung; „Mickey“ und „Micki“ zählen auch.
+  [NT04.id]: (s) => {
+    const t = normalize(s).replace(/mi(ck|k)(ey|i|y)/g, 'micky');
+    return STAFF.filter((p) => t.includes(p.id)).map((p) => p.id).join('+');
+  },
   // Ausweisnummer: nur die Ziffern zählen („Nr. 7138“, „71 38“).
   [K2BW02.id]: (s) => s.replace(/\D/g, ''),
   // Absendende Stelle: jede Schreibweise mit „Weihnachtsmann“ (z. B. „Büro des Weihnachtsmanns“).
@@ -64,6 +72,7 @@ const NORMALIZERS: Record<string, (s: string) => string> = {
 const RESULTS: Record<string, string> = {
   [K1BW01.id]: 'GESCHENKARCHIV',
   [NT01.id]: 'ALTE STERNWARTE',
+  [NT04.id]: 'MICKY ODER EVOLI',
   [K2BW02.id]: 'NR. 7138',
   [K2BW03.id]: 'BÜRO DES WEIHNACHTSMANNS',
 };

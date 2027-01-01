@@ -7,7 +7,7 @@ export interface Postcard {
   fragment: string;
   place: string;
   lines: string[];
-  scene?: 'sternwarte' | 'glockenturm' | 'feuerwerk';
+  scene?: 'sternwarte' | 'glockenturm' | 'feuerwerk' | 'poststelle';
 }
 
 export interface Interlude extends EvidenceSlot {
@@ -43,7 +43,15 @@ export const INTERLUDES: Interlude[] = [
       lines: ['Schön, dass du hinaufgesehen hast.', 'Frag jetzt nicht, wer da war.', 'Frag, wer gefehlt hat.'],
     },
   },
-  { id: 'nt-04', code: 'NT-04', title: 'Nachtrag 04', date: '2027-01-02' },
+  {
+    id: 'nt-04', code: 'NT-04', title: 'Dienstplan der Poststelle', date: '2027-01-02', puzzleId: 'nt-04',
+    postcard: {
+      fragment: 'G',
+      place: 'Poststelle',
+      scene: 'poststelle',
+      lines: ['Zwei sind übrig. Sei zu beiden nett.', 'Wer heimlich sucht, dem fehlt meistens etwas.', 'Wir sehen uns bei der Auflösung.'],
+    },
+  },
 ];
 
 export const INTERLUDE_TEXT = {
@@ -80,5 +88,13 @@ export const INTERLUDE_LEADS: Lead[] = [
     detail: 'In der Silvesternacht nannten Lichtsignale vom Glockenturm das Wort Dienstplan. Der Plan der Poststelle für den 21.12. fehlt noch in der Akte.',
     source: 'nt-03',
     sourceCode: 'NT-03',
+  },
+  {
+    id: 'ohne-alibi',
+    code: 'NT-4',
+    label: 'Micky oder Evoli',
+    detail: 'Nur diese beiden haben für 20:32 Uhr kein Alibi. Den Ersatzausweis 7138 konnten alle aus dem Spätdienst nehmen.',
+    source: 'nt-04',
+    sourceCode: 'NT-04',
   },
 ];

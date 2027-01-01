@@ -60,7 +60,25 @@ function Rooftops() {
   );
 }
 
-const SCENES = { sternwarte: Observatory, glockenturm: BellTower, feuerwerk: Rooftops };
+/** Poststelle mit Schild, Tür und Briefkasten. */
+function PostOffice() {
+  return (
+    <g stroke="#1a2230" strokeWidth="1.5">
+      <rect x="176" y="112" width="92" height="74" fill="#8d8371" />
+      <path d="M166 114 L222 72 L278 114 Z" fill="#6b3b34" />
+      <path d="M168 113 L222 73 L276 113" fill="none" stroke="#dfe6ea" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="196" y="116" width="52" height="16" fill="#e2b94f" />
+      <text x="222" y="128.5" textAnchor="middle" fontSize="12" fontWeight="700" letterSpacing="2" fill="#1a2230" stroke="none">POST</text>
+      <rect x="184" y="142" width="18" height="18" fill="#f0c96e" /><path d="M193 142 V160 M184 151 H202" />
+      <rect x="242" y="142" width="18" height="18" fill="#f0c96e" /><path d="M251 142 V160 M242 151 H260" />
+      <path d="M212 186 V156 A10 10 0 0 1 232 156 V186 Z" fill="#4a3a26" />
+      <path d="M290 196 V172" strokeWidth="4" />
+      <path d="M279 174 V156 A11 11 0 0 1 301 156 V174 Z" fill="#b6402f" /><path d="M284 160 H296" stroke="#f3e8cc" strokeWidth="2" />
+    </g>
+  );
+}
+
+const SCENES = { sternwarte: Observatory, glockenturm: BellTower, feuerwerk: Rooftops, poststelle: PostOffice };
 
 /** Postkarte ohne Absender: links Quinn vor einem Schauplatz, rechts Text und Briefmarke. */
 export function PostcardView({ card, code }: { card: Postcard; code: string }) {
