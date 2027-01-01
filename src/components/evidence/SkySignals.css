@@ -1,0 +1,69 @@
+@import './PhotoAnalysis.css';
+.sky { display: flex; flex-direction: column; gap: var(--s-4); }
+.sky__label { font-size: 10.5px; color: var(--c-brass); }
+.sky__text { font-size: 16px; line-height: 1.55; color: var(--c-text-soft); }
+.sky button { -webkit-tap-highlight-color: transparent; }
+.sky button:focus-visible { outline: 2px solid var(--c-brass-bright); outline-offset: 2px; }
+
+.sky__screen { width: 100%; max-width: 680px; margin: 0 auto; border: 1px solid var(--c-line-strong); }
+.sky__view { display: block; width: 100%; height: auto; }
+.sky__names text { font-family: var(--f-mono); font-size: 12px; fill: #27323d; }
+.sky__trail { stroke-dasharray: 1; animation: skyTrail 380ms ease-out both; }
+.sky__burst { animation: skyBurst 420ms 320ms var(--ease) both; }
+@keyframes skyTrail { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes skyBurst { from { opacity: 0; transform: scale(0.1); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .sky__trail, .sky__burst { animation: none; } }
+.sky__controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-3); padding: var(--s-3); background: rgba(10,13,18,0.7); }
+.sky__controls > span { font-size: 12px; color: var(--c-text); }
+.sky__tool { padding: 11px 12px; font-size: 10.5px; color: var(--c-text-soft); background: none; border: 1px solid var(--c-line-strong); border-radius: var(--radius); cursor: pointer; }
+.sky__tool:hover:not(:disabled) { color: var(--c-brass-bright); border-color: var(--c-brass); }
+.sky__tool:disabled { opacity: 0.45; cursor: default; }
+.sky__tool--strike:not(:disabled) { color: var(--c-brass-bright); border-color: var(--c-brass); }
+
+.sky__frames { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.sky__frame { position: relative; min-width: 0; padding: 2px 0 5px; color: var(--c-text-soft); background: #101a2a; border: 1px solid var(--c-line); border-radius: var(--radius); cursor: pointer; }
+.sky__frame svg { display: block; width: 100%; }
+.sky__frame span { display: block; margin-top: 3px; font-size: 10.5px; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.sky__frame[aria-pressed='true'] { border-color: var(--c-brass-bright); box-shadow: 0 0 0 1px var(--c-brass-bright); }
+.sky__frame--off svg { opacity: 0.22; }
+.sky__frame--off span { text-decoration: line-through; opacity: 0.6; }
+.sky__frame--off::after { content: ''; position: absolute; inset: 8% 12% 26%; background: linear-gradient(to top right, transparent calc(50% - 1.2px), var(--c-alert) calc(50% - 1.2px), var(--c-alert) calc(50% + 1.2px), transparent calc(50% + 1.2px)); pointer-events: none; }
+.sky__count { font-size: 12px; color: var(--c-text); }
+.sky__msg { padding: var(--s-2) var(--s-3); font-size: 15px; color: var(--c-text); border-left: 2px solid var(--c-alert); background: var(--c-alert-bg); }
+
+.sky__dot { flex: none; display: inline-block; width: 13px; height: 13px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,0.5); }
+.sky__palette { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.sky__palette button { display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; font: inherit; font-size: 15px; color: var(--c-text); background: none; border: 1px solid var(--c-line-strong); border-radius: var(--radius); cursor: pointer; }
+.sky__palette button[aria-pressed='true'] { border-color: var(--c-brass-bright); background: rgba(196,165,109,0.16); }
+
+.sky__work { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s-5); align-items: start; }
+.sky__table { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; }
+.sky__corner { display: grid; place-items: center; font-size: 9px; letter-spacing: 0; text-align: center; text-transform: none; color: var(--c-muted); }
+.sky__head, .sky__cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 50px; padding: 0; border-radius: var(--radius); }
+.sky__head { font: inherit; font-size: 13px; line-height: 1; color: var(--c-text); background: rgba(10,13,18,0.6); border: 1px solid var(--c-line-strong); cursor: pointer; }
+.sky__head:disabled { cursor: default; }
+.sky__head--free { color: var(--c-brass); border-style: dashed; }
+.sky__cell { font-family: var(--f-mono); font-size: 19px; color: var(--c-ink); background: var(--c-paper); border: 0; }
+button.sky__cell { cursor: pointer; }
+button.sky__cell:hover { background: #f6ecd2; }
+
+.sky__pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(8, auto); grid-auto-flow: column; gap: 4px 8px; }
+.sky__pair { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 36px; padding: 3px 7px; font: inherit; font-size: 13.5px; text-align: left; color: var(--c-text-soft); background: none; border: 1px solid var(--c-line); border-radius: var(--radius); }
+button.sky__pair:not(:disabled) { cursor: pointer; }
+.sky__pair[aria-pressed='true'] { border-color: var(--c-brass-bright); background: rgba(196,165,109,0.14); }
+.sky__pair-nr { width: 17px; font-size: 10.5px; letter-spacing: 0; color: var(--c-muted); }
+.sky__pair-colour { display: inline-flex; align-items: center; gap: 4px; }
+.sky__pair strong { margin-left: auto; font-family: var(--f-mono); font-size: 17px; color: var(--c-brass-bright); }
+.sky__now { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: var(--s-3); font-size: 16px; color: var(--c-brass-bright); }
+.sky__now-hint { font-size: 13px; color: var(--c-muted); }
+.sky__read { padding: var(--s-3) var(--s-4); font-size: 18px; letter-spacing: 0.16em; color: var(--c-brass-bright); border: 1px solid var(--c-line); overflow-wrap: anywhere; }
+
+@media (max-width: 760px) { .sky__work { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .sky__frames { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .sky__head, .sky__cell { min-height: 46px; }
+  .sky__pair { gap: 4px; padding: 3px 4px; font-size: 12px; }
+  .sky__pair-nr { width: 13px; }
+  .sky__pair-colour { gap: 3px; }
+  .sky__pair .sky__dot { width: 11px; height: 11px; }
+}

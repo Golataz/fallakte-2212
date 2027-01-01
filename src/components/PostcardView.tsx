@@ -32,8 +32,40 @@ function BellTower() {
   );
 }
 
+const FIREWORKS = [
+  { x: 206, y: 62, r: 32, hex: '#e2574b' }, { x: 272, y: 42, r: 24, hex: '#e9b23c' }, { x: 276, y: 108, r: 20, hex: '#5c97ea' },
+];
+
+/** Dächer der Stadt unter drei Signalringen. */
+function Rooftops() {
+  return (
+    <>
+      {FIREWORKS.map(({ x, y, r, hex }) => (
+        <g key={x} fill="none" stroke={hex}>
+          <circle cx={x} cy={y} r={r} strokeWidth="3" strokeDasharray="1 6.5" strokeLinecap="round" />
+          <circle cx={x} cy={y} r={r * 0.68} strokeWidth="2" strokeDasharray="1 6" strokeLinecap="round" opacity="0.7" />
+        </g>
+      ))}
+      <g stroke="#1a2230" strokeWidth="1.5">
+        {[[166, 152, 40], [210, 140, 42], [256, 150, 46]].map(([x, y, w]) => (
+          <g key={x}>
+            <rect x={x} y={y} width={w} height="42" fill="#8d8371" />
+            <path d={`M${x - 5} ${y} L${x + w / 2} ${y - 20} L${x + w + 5} ${y} Z`} fill="#6b3b34" />
+            <rect x={x + 7} y={y + 9} width="9" height="11" fill="#f0c96e" />
+            <rect x={x + w - 16} y={y + 9} width="9" height="11" fill="#f0c96e" />
+          </g>
+        ))}
+      </g>
+    </>
+  );
+}
+
+const SCENES = { sternwarte: Observatory, glockenturm: BellTower, feuerwerk: Rooftops };
+
 /** Postkarte ohne Absender: links Quinn vor einem Schauplatz, rechts Text und Briefmarke. */
 export function PostcardView({ card, code }: { card: Postcard; code: string }) {
+  const scene = card.scene ?? 'sternwarte';
+  const Scene = SCENES[scene];
   return (
     <article className="pcard" aria-label={`Postkarte zu ${code}`}>
       <div className="pcard__scene">
@@ -45,9 +77,9 @@ export function PostcardView({ card, code }: { card: Postcard; code: string }) {
               <path key={x} transform={`translate(${x} ${y}) scale(${i % 3 ? 0.7 : 1.1})`} d="M0 -5 L1.2 -1.2 L5 0 L1.2 1.2 L0 5 L-1.2 1.2 L-5 0 L-1.2 -1.2 Z" />
             ))}
           </g>
-          {card.scene === 'glockenturm' ? <BellTower /> : <Observatory />}
+          <Scene />
           <path d="M0 186 C70 160 190 188 320 168 V240 H0 Z" fill="#dfe6ea" />
-          {card.scene !== 'glockenturm' && <path d="M196 184 C230 196 270 206 320 206 M190 190 C226 204 268 214 320 215" fill="none" stroke="#9fb0bd" strokeWidth="2" />}
+          {scene === 'sternwarte' && <path d="M196 184 C230 196 270 206 320 206 M190 190 C226 204 268 214 320 215" fill="none" stroke="#9fb0bd" strokeWidth="2" />}
         </svg>
         <QuinnSketch className="pcard__quinn" />
       </div>

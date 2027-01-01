@@ -7,7 +7,7 @@ export interface Postcard {
   fragment: string;
   place: string;
   lines: string[];
-  scene?: 'sternwarte' | 'glockenturm';
+  scene?: 'sternwarte' | 'glockenturm' | 'feuerwerk';
 }
 
 export interface Interlude extends EvidenceSlot {
@@ -34,7 +34,15 @@ export const INTERLUDES: Interlude[] = [
       lines: ['Manches hat zwei Seiten.', 'Wer nur eine kennt, urteilt zu früh.', 'Halte dir Silvester frei.'],
     },
   },
-  { id: 'nt-03', code: 'NT-03', title: 'Nachtrag 03', date: '2026-12-31' },
+  {
+    id: 'nt-03', code: 'NT-03', title: 'Signale um Mitternacht', date: '2026-12-31', puzzleId: 'nt-03',
+    postcard: {
+      fragment: 'D',
+      place: 'Über den Dächern',
+      scene: 'feuerwerk',
+      lines: ['Schön, dass du hinaufgesehen hast.', 'Frag jetzt nicht, wer da war.', 'Frag, wer gefehlt hat.'],
+    },
+  },
   { id: 'nt-04', code: 'NT-04', title: 'Nachtrag 04', date: '2027-01-02' },
 ];
 
@@ -64,5 +72,13 @@ export const INTERLUDE_LEADS: Lead[] = [
     detail: 'Die verborgene Nachricht auf dem Zettel nennt Mitternacht und den Glockenturm. Um diese Zeit ist er nur an Silvester besetzt.',
     source: 'nt-02',
     sourceCode: 'NT-02',
+  },
+  {
+    id: 'dienstplan',
+    code: 'NT-3',
+    label: 'Dienstplan',
+    detail: 'In der Silvesternacht nannten Lichtsignale vom Glockenturm das Wort Dienstplan. Der Plan der Poststelle für den 21.12. fehlt noch in der Akte.',
+    source: 'nt-03',
+    sourceCode: 'NT-03',
   },
 ];
